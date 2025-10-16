@@ -19,63 +19,63 @@ export default function StartupVaultLanding() {
       imageSrc: "https://source.unsplash.com/random/80x80/?portrait,man,indian&sig=10",
       rating: 5,
       timeAgo: "15 days ago",
-      testimonial: "Bro this saved me so much time i literally run my client work straight from kitvault now."
+      testimonial: `Bro this saved me so much time i literally run my client work straight from kitvault now.` // FIX: Changed "" to ``
     },
     {
       name: "Aditya Nair",
       imageSrc: "https://source.unsplash.com/random/80x80/?portrait,woman,asian&sig=20",
       rating: 5,
       timeAgo: "3 days ago",
-      testimonial: "I lost one client just because I didn't have a proper invoice now i'm always ready thanks to kitvault."
+      testimonial: `I lost one client just because I didn't have a proper invoice now i'm always ready thanks to kitvault.` // FIX: Changed "" to ``
     },
     {
       name: "Sneha Bansal",
       imageSrc: "https://source.unsplash.com/random/80x80/?portrait,man,developer&sig=30",
       rating: 5,
       timeAgo: "9 days ago",
-      testimonial: "ye pura startup setup ready milta hai inside kitvault no stress no confusion bas plug and start"
+      testimonial: `ye pura startup setup ready milta hai inside kitvault no stress no confusion bas plug and start` // FIX: Changed "" to ``
     },
     {
       name: "Arjun Chatterjee",
       imageSrc: "https://source.unsplash.com/random/80x80/?portrait,woman,business&sig=40",
       rating: 5,
       timeAgo: "10 hours ago",
-      testimonial: "I'm a freelancer and I hate paperwork, kitvault made it so easy literally drag edit and send"
+      testimonial: `I'm a freelancer and I hate paperwork, kitvault made it so easy literally drag edit and send` // FIX: Changed "" to ``
     },
     {
       name: "Nisha Mehta",
       imageSrc: "https://source.unsplash.com/random/80x80/?portrait,man,marketing&sig=50",
       rating: 5,
       timeAgo: "6 hours ago",
-      testimonial: "Used the hr and offer letter templates last week looked so professional even my team was impressed"
+      testimonial: `Used the hr and offer letter templates last week looked so professional even my team was impressed` // FIX: Changed "" to ``
     },
     {
       name: "Abhinav Yadav",
       imageSrc: "https://source.unsplash.com/random/80x80/?portrait,woman,manager&sig=60",
       rating: 5,
       timeAgo: "10 days ago",
-      testimonial: "Pehle lagta tha system banana boring hai ab samajh aaya yehi growth ka shortcut hai"
+      testimonial: `Pehle lagta tha system banana boring hai ab samajh aaya yehi growth ka shortcut hai` // FIX: Changed "" to ``
     },
     {
       name: "Akash Verma",
       imageSrc: "https://source.unsplash.com/random/80x80/?portrait,man,finance&sig=70",
       rating: 5,
       timeAgo: "12 days ago",
-      testimonial: "I dont say this often but kitvault is a lifesaver. Seriously every founder should try this once."
+      testimonial: `I dont say this often but kitvault is a lifesaver. Seriously every founder should try this once.` // FIX: Changed "" to ``
     },
     {
       name: "Meera Iyer",
       imageSrc: "https://source.unsplash.com/random/80x80/?portrait,woman,french&sig=80",
       rating: 5,
       timeAgo: "12 hours ago",
-      testimonial: "I was searching for a proposal format at 2am ended up buying kitvault best decision ever"
+      testimonial: `I was searching for a proposal format at 2am ended up buying kitvault best decision ever` // FIX: Changed "" to ``
     },
     {
       name: "Rohan Patel",
       imageSrc: "https://source.unsplash.com/random/80x80/?portrait,man,japanese&sig=90",
       rating: 5,
       timeAgo: "4 days ago",
-      testimonial: "Honestly didn't expect it to be this good. Templates are clean simple and super useful"
+      testimonial: `Honestly didn't expect it to be this good. Templates are clean simple and super useful` // FIX: Changed "" to ``
     },
   ];
 
@@ -333,7 +333,7 @@ export default function StartupVaultLanding() {
         </div>
       </section>
 
-      {/* Testimonials - AMENDED SECTION */}
+      {/* Testimonials  */}
       <section className="relative py-20 px-4 sm:px-6 lg:px-8 bg-zinc-950 overflow-hidden">
         <div className="max-w-6xl mx-auto">
             {/* The original header content */}
