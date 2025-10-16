@@ -5,14 +5,13 @@ import { CheckCircle, X, Clock } from 'lucide-react';
 export default function StartupVaultLanding() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [showModal, setShowModal] = useState(false);
-  const [currentIndex, setCurrentIndex] = useState(0); // State for testimonial carousel
+  const [currentIndex, setCurrentIndex] = useState(0);
   const [timeLeft, setTimeLeft] = useState({
     hours: 23,
     minutes: 59,
     seconds: 59
   });
 
-  // Testimonial Data (9 entries) - CHECKED: All quotes use BACKTICKS
   const testimonials = [
     {
       name: "Aarav Sharma",
@@ -79,7 +78,6 @@ export default function StartupVaultLanding() {
     },
   ];
 
-  // Carousel Logic
   const goToPrevious = () => {
     setCurrentIndex((prevIndex) => 
       prevIndex === 0 ? testimonials.length - 1 : prevIndex - 1
@@ -94,7 +92,6 @@ export default function StartupVaultLanding() {
 
   const currentTestimonial = testimonials[currentIndex];
 
-  // Timer Logic
   useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft(prev => {
@@ -115,7 +112,6 @@ export default function StartupVaultLanding() {
     setOpenFaq(openFaq === index ? null : index);
   };
 
-  // Component to render a single star SVG
   const StarIcon = ({ isFilled }: { isFilled: boolean }) => (
     <svg className={`w-6 h-6 ${isFilled ? 'text-yellow-500' : 'text-gray-300'}`} fill="currentColor" viewBox="0 0 20 20">
       <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
@@ -197,7 +193,7 @@ export default function StartupVaultLanding() {
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-gradient-to-br from-zinc-900 to-black p-8 rounded-2xl border border-gray-800 hover:border-yellow-500 transition group">
               <div className="text-5xl mb-4 group-hover:scale-110 transition-transform">🚀</div>
-              <h3 className="text-xl font-bold mb-3">New founders who don't know where to begin</h3>
+              <h3 className="text-xl font-bold mb-3">New founders who do not know where to begin</h3>
               <p className="text-gray-400">Skip the confusion. Get 1,000+ ready-to-use templates that show you exactly what to do, step by step.</p>
             </div>
             <div className="bg-gradient-to-br from-zinc-900 to-black p-8 rounded-2xl border border-gray-800 hover:border-yellow-500 transition group">
@@ -336,7 +332,6 @@ export default function StartupVaultLanding() {
       {/* Testimonials  */}
       <section className="relative py-20 px-4 sm:px-6 lg:px-8 bg-zinc-950 overflow-hidden">
         <div className="max-w-6xl mx-auto">
-            {/* The original header content */}
             <div className="text-center mb-12">
               <div className="flex justify-center items-center mb-6">
                 <div className="flex -space-x-4">
@@ -349,11 +344,9 @@ export default function StartupVaultLanding() {
               <p className="text-gray-400 text-lg">Real results from real people</p>
             </div>
 
-            {/* Testimonial Carousel Container */}
             <div className="relative max-w-4xl mx-auto z-10">
                 <div className="bg-gradient-to-br from-zinc-900 to-black rounded-3xl shadow-xl p-8 md:p-12 text-center border border-zinc-800">
                     
-                    {/* Testimonial Header - Avatar, Name, Rating, Time Ago */}
                     <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-4 mb-6">
                         <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-4 border-yellow-500 flex-shrink-0">
                             <img 
@@ -365,7 +358,6 @@ export default function StartupVaultLanding() {
                         <div className="text-left sm:text-left flex-grow">
                             <h3 className="text-3xl md:text-4xl font-extrabold text-white mb-1 leading-tight">{currentTestimonial.name}</h3>
                             <div className="flex items-center justify-center sm:justify-start gap-2">
-                                {/* Star Rating */}
                                 {[...Array(5)].map((_, i) => (
                                     <StarIcon key={i} isFilled={i < currentTestimonial.rating} />
                                 ))}
@@ -374,12 +366,10 @@ export default function StartupVaultLanding() {
                         </div>
                     </div>
 
-                    {/* Testimonial Text */}
                     <p className="text-2xl md:text-3xl font-medium text-gray-200 leading-relaxed max-w-2xl mx-auto mb-8">
-                        "{currentTestimonial.testimonial}"
+                        &quot;{currentTestimonial.testimonial}&quot;
                     </p>
 
-                    {/* Dot navigation */}
                     <div className="flex justify-center gap-2 mt-4">
                         {testimonials.map((_, idx) => (
                             <button
@@ -395,7 +385,6 @@ export default function StartupVaultLanding() {
                 </div>
             </div>
 
-            {/* Navigation Arrows */}
             <button 
                 onClick={goToPrevious} 
                 className="absolute left-4 top-1/2 -translate-y-1/2 bg-zinc-800 text-white p-3 rounded-full shadow-lg hover:bg-zinc-700 transition-colors z-20 hidden sm:block" 
@@ -412,12 +401,21 @@ export default function StartupVaultLanding() {
             </button>
         </div>
       </section>
-      {/* FAQ - CHECKED: All answers use BACKTICKS */}
+
+      {/* FAQ */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-zinc-950">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-black text-center mb-12">Frequently Asked Questions</h2>
           <div className="space-y-4">
-            {[{q: "What exactly is the Startup Template Vault?", a: `It's an all-in-one library of 1,000+ editable templates covering every part of your business — finance, marketing, HR, sales, and operations. Everything is plug-and-play, designed to save you weeks of setup time.`}, {q: "Are the templates editable?", a: `Yes. Every file is 100% editable — you can customize names, branding, numbers, and workflows directly in Notion, Google Sheets, Docs, or Canva.`}, {q: "Do I need any special software to use it?", a: `No. All templates are compatible with free tools like Notion, Google Workspace, and Canva — so you can start right away without buying extra software.`}, {q: "Can I use these templates for my clients or agency projects?", a: `Absolutely. You can use them internally for your business or to deliver work for clients, as long as you don't resell or redistribute the templates as your own product.`}, {q: "Is this only for Indian founders?", a: `No. The vault is built for global founders — everything inside is business-ready anywhere, with India-specific formats just included as a bonus.`}, {q: "How do I get access after purchase?", a: `Once you complete your purchase, you'll instantly receive an access link via email. No waiting — open, duplicate, and start using your templates within minutes.`}, {q: "Will I get updates or new templates later?", a: `Yes. We periodically add new templates and improvements — and everyone who's purchased gets free lifetime access to all future updates.`}].map((faq, index) => (
+            {[
+              {q: "What exactly is the Startup Template Vault?", a: `It is an all-in-one library of 1,000+ editable templates covering every part of your business — finance, marketing, HR, sales, and operations. Everything is plug-and-play, designed to save you weeks of setup time.`}, 
+              {q: "Are the templates editable?", a: `Yes. Every file is 100% editable — you can customize names, branding, numbers, and workflows directly in Notion, Google Sheets, Docs, or Canva.`}, 
+              {q: "Do I need any special software to use it?", a: `No. All templates are compatible with free tools like Notion, Google Workspace, and Canva — so you can start right away without buying extra software.`}, 
+              {q: "Can I use these templates for my clients or agency projects?", a: `Absolutely. You can use them internally for your business or to deliver work for clients, as long as you do not resell or redistribute the templates as your own product.`}, 
+              {q: "Is this only for Indian founders?", a: `No. The vault is built for global founders — everything inside is business-ready anywhere, with India-specific formats just included as a bonus.`}, 
+              {q: "How do I get access after purchase?", a: `Once you complete your purchase, you will instantly receive an access link via email. No waiting — open, duplicate, and start using your templates within minutes.`}, 
+              {q: "Will I get updates or new templates later?", a: `Yes. We periodically add new templates and improvements — and everyone who has purchased gets free lifetime access to all future updates.`}
+            ].map((faq, index) => (
               <div key={index} className="bg-gradient-to-br from-zinc-900 to-black rounded-xl border border-zinc-800 overflow-hidden">
                 <button onClick={() => toggleFaq(index)} className="w-full p-6 text-left flex justify-between items-center hover:bg-zinc-800 transition">
                   <span className="font-bold text-lg pr-4">{faq.q}</span>
@@ -450,25 +448,23 @@ export default function StartupVaultLanding() {
         </div>
       </footer>
 
-      {/* Modal - FIXED QUOTES IN TEXT CONTENT */}
+      {/* Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-gradient-to-br from-zinc-900 to-black rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-zinc-800">
             <div className="sticky top-0 bg-zinc-900 border-b border-zinc-800 p-6 flex justify-between items-center">
-              {/* FIX: What's -> What&apos;s */}
               <h3 className="text-2xl font-black">What&apos;s Inside The Startup Template Vault 🚀</h3>
               <button onClick={() => setShowModal(false)} className="w-10 h-10 bg-zinc-800 hover:bg-zinc-700 rounded-full flex items-center justify-center transition"><X className="w-6 h-6" /></button>
             </div>
             <div className="p-8 space-y-8">
-              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Finance &amp; Accounts</h4><ul className="space-y-2 text-gray-400"><li>• GST-ready invoice, quote &amp; purchase order templates</li>{/* FIX: & loss -> &amp; loss */}<li>• Profit &amp; loss, cash-flow, and runway tracker</li><li>• Expense policy and reimbursement forms</li></ul></div>
+              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Finance &amp; Accounts</h4><ul className="space-y-2 text-gray-400"><li>• GST-ready invoice, quote &amp; purchase order templates</li><li>• Profit &amp; loss, cash-flow, and runway tracker</li><li>• Expense policy and reimbursement forms</li></ul></div>
               <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Marketing &amp; Growth</h4><ul className="space-y-2 text-gray-400"><li>• 90-day content calendar and reel script frameworks</li><li>• Ad briefs, media plans, and campaign report templates</li><li>• Landing page copy blocks and offer sheet formats</li></ul></div>
               <div><h4 className="text-xl font-bold mb-4 text-yellow-500">HR &amp; People Ops</h4><ul className="space-y-2 text-gray-400"><li>• Offer letter, appointment letter, and NDA templates</li><li>• Leave policy, attendance tracker, and payroll sheet</li><li>• Performance review, KPI &amp; KRA tracking sheets</li></ul></div>
               <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Sales &amp; CRM</h4><ul className="space-y-2 text-gray-400"><li>• Discovery call script and client proposal deck</li><li>• Pipeline tracker and follow-up cadence sheets</li><li>• Pricing calculator and discount approval note</li></ul></div>
               <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Operations &amp; Project Management</h4><ul className="space-y-2 text-gray-400"><li>• SOP templates, task matrices, and RACI chart</li><li>• Sprint board, QA checklist, and handover doc</li><li>• Vendor onboarding &amp; assessment forms</li></ul></div>
               <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Legal &amp; Compliance (Lightweight)</h4><ul className="space-y-2 text-gray-400"><li>• NDA, NCA, and basic service agreement</li><li>• Privacy policy starter and website terms baseline</li><li>• Incident register and data request log</li></ul></div>
-              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Product &amp; Research</h4><ul className="space-y-2 text-gray-400"><li>• PRD, roadmap, and feature brief templates</li><li>• UX research plan and interview note sheets</li><li>• • Bug log and release note tracker</li></ul></div>
+              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Product &amp; Research</h4><ul className="space-y-2 text-gray-400"><li>• PRD, roadmap, and feature brief templates</li><li>• UX research plan and interview note sheets</li><li>• Bug log and release note tracker</li></ul></div>
               
-              {/* MODIFIED CTA TO REDIRECT TO PAYMENT PAGE */}
               <div className="pt-6">
                 <a href="YOUR_PAYMENT_GATEWAY_URL" target="_blank" rel="noopener noreferrer" className="block w-full">
                   <button 
