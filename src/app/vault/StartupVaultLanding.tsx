@@ -12,7 +12,7 @@ export default function StartupVaultLanding() {
     seconds: 59
   });
 
-  // Testimonial Data (9 entries) - FIXED QUOTES WITH BACKTICKS
+  // Testimonial Data (9 entries) - CHECKED: All quotes use BACKTICKS
   const testimonials = [
     {
       name: "Aarav Sharma",
@@ -412,7 +412,7 @@ export default function StartupVaultLanding() {
             </button>
         </div>
       </section>
-      {/* FAQ */}
+      {/* FAQ - CHECKED: All answers use BACKTICKS */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-zinc-950">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-black text-center mb-12">Frequently Asked Questions</h2>
@@ -450,22 +450,23 @@ export default function StartupVaultLanding() {
         </div>
       </footer>
 
-      {/* Modal - MODIFIED SECTION */}
+      {/* Modal - FIXED QUOTES IN TEXT CONTENT */}
       {showModal && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-gradient-to-br from-zinc-900 to-black rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-zinc-800">
             <div className="sticky top-0 bg-zinc-900 border-b border-zinc-800 p-6 flex justify-between items-center">
-              <h3 className="text-2xl font-black">What's Inside The Startup Template Vault 🚀</h3>
+              {/* FIX: What's -> What&apos;s */}
+              <h3 className="text-2xl font-black">What&apos;s Inside The Startup Template Vault 🚀</h3>
               <button onClick={() => setShowModal(false)} className="w-10 h-10 bg-zinc-800 hover:bg-zinc-700 rounded-full flex items-center justify-center transition"><X className="w-6 h-6" /></button>
             </div>
             <div className="p-8 space-y-8">
-              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Finance & Accounts</h4><ul className="space-y-2 text-gray-400"><li>• GST-ready invoice, quote & purchase order templates</li><li>• Profit & loss, cash-flow, and runway tracker</li><li>• Expense policy and reimbursement forms</li></ul></div>
-              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Marketing & Growth</h4><ul className="space-y-2 text-gray-400"><li>• 90-day content calendar and reel script frameworks</li><li>• Ad briefs, media plans, and campaign report templates</li><li>• Landing page copy blocks and offer sheet formats</li></ul></div>
-              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">HR & People Ops</h4><ul className="space-y-2 text-gray-400"><li>• Offer letter, appointment letter, and NDA templates</li><li>• Leave policy, attendance tracker, and payroll sheet</li><li>• Performance review, KPI & KRA tracking sheets</li></ul></div>
-              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Sales & CRM</h4><ul className="space-y-2 text-gray-400"><li>• Discovery call script and client proposal deck</li><li>• Pipeline tracker and follow-up cadence sheets</li><li>• Pricing calculator and discount approval note</li></ul></div>
-              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Operations & Project Management</h4><ul className="space-y-2 text-gray-400"><li>• SOP templates, task matrices, and RACI chart</li><li>• Sprint board, QA checklist, and handover doc</li><li>• Vendor onboarding & assessment forms</li></ul></div>
-              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Legal & Compliance (Lightweight)</h4><ul className="space-y-2 text-gray-400"><li>• NDA, NCA, and basic service agreement</li><li>• Privacy policy starter and website terms baseline</li><li>• Incident register and data request log</li></ul></div>
-              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Product & Research</h4><ul className="space-y-2 text-gray-400"><li>• PRD, roadmap, and feature brief templates</li><li>• UX research plan and interview note sheets</li><li>• • Bug log and release note tracker</li></ul></div>
+              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Finance &amp; Accounts</h4><ul className="space-y-2 text-gray-400"><li>• GST-ready invoice, quote &amp; purchase order templates</li>{/* FIX: & loss -> &amp; loss */}<li>• Profit &amp; loss, cash-flow, and runway tracker</li><li>• Expense policy and reimbursement forms</li></ul></div>
+              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Marketing &amp; Growth</h4><ul className="space-y-2 text-gray-400"><li>• 90-day content calendar and reel script frameworks</li><li>• Ad briefs, media plans, and campaign report templates</li><li>• Landing page copy blocks and offer sheet formats</li></ul></div>
+              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">HR &amp; People Ops</h4><ul className="space-y-2 text-gray-400"><li>• Offer letter, appointment letter, and NDA templates</li><li>• Leave policy, attendance tracker, and payroll sheet</li><li>• Performance review, KPI &amp; KRA tracking sheets</li></ul></div>
+              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Sales &amp; CRM</h4><ul className="space-y-2 text-gray-400"><li>• Discovery call script and client proposal deck</li><li>• Pipeline tracker and follow-up cadence sheets</li><li>• Pricing calculator and discount approval note</li></ul></div>
+              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Operations &amp; Project Management</h4><ul className="space-y-2 text-gray-400"><li>• SOP templates, task matrices, and RACI chart</li><li>• Sprint board, QA checklist, and handover doc</li><li>• Vendor onboarding &amp; assessment forms</li></ul></div>
+              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Legal &amp; Compliance (Lightweight)</h4><ul className="space-y-2 text-gray-400"><li>• NDA, NCA, and basic service agreement</li><li>• Privacy policy starter and website terms baseline</li><li>• Incident register and data request log</li></ul></div>
+              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Product &amp; Research</h4><ul className="space-y-2 text-gray-400"><li>• PRD, roadmap, and feature brief templates</li><li>• UX research plan and interview note sheets</li><li>• • Bug log and release note tracker</li></ul></div>
               
               {/* MODIFIED CTA TO REDIRECT TO PAYMENT PAGE */}
               <div className="pt-6">
