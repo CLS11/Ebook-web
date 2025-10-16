@@ -12,70 +12,70 @@ export default function StartupVaultLanding() {
     seconds: 59
   });
 
-  // Testimonial Data (9 entries)
+  // Testimonial Data (9 entries) - FIXED QUOTES WITH BACKTICKS
   const testimonials = [
     {
       name: "Aarav Sharma",
       imageSrc: "https://source.unsplash.com/random/80x80/?portrait,man,indian&sig=10",
       rating: 5,
       timeAgo: "15 days ago",
-      testimonial: `Bro this saved me so much time i literally run my client work straight from kitvault now.` // FIX: Changed "" to ``
+      testimonial: `Bro this saved me so much time i literally run my client work straight from kitvault now.` 
     },
     {
       name: "Aditya Nair",
       imageSrc: "https://source.unsplash.com/random/80x80/?portrait,woman,asian&sig=20",
       rating: 5,
       timeAgo: "3 days ago",
-      testimonial: `I lost one client just because I didn't have a proper invoice now i'm always ready thanks to kitvault.` // FIX: Changed "" to ``
+      testimonial: `I lost one client just because I didn't have a proper invoice now i'm always ready thanks to kitvault.` 
     },
     {
       name: "Sneha Bansal",
       imageSrc: "https://source.unsplash.com/random/80x80/?portrait,man,developer&sig=30",
       rating: 5,
       timeAgo: "9 days ago",
-      testimonial: `ye pura startup setup ready milta hai inside kitvault no stress no confusion bas plug and start` // FIX: Changed "" to ``
+      testimonial: `ye pura startup setup ready milta hai inside kitvault no stress no confusion bas plug and start` 
     },
     {
       name: "Arjun Chatterjee",
       imageSrc: "https://source.unsplash.com/random/80x80/?portrait,woman,business&sig=40",
       rating: 5,
       timeAgo: "10 hours ago",
-      testimonial: `I'm a freelancer and I hate paperwork, kitvault made it so easy literally drag edit and send` // FIX: Changed "" to ``
+      testimonial: `I'm a freelancer and I hate paperwork, kitvault made it so easy literally drag edit and send` 
     },
     {
       name: "Nisha Mehta",
       imageSrc: "https://source.unsplash.com/random/80x80/?portrait,man,marketing&sig=50",
       rating: 5,
       timeAgo: "6 hours ago",
-      testimonial: `Used the hr and offer letter templates last week looked so professional even my team was impressed` // FIX: Changed "" to ``
+      testimonial: `Used the hr and offer letter templates last week looked so professional even my team was impressed` 
     },
     {
       name: "Abhinav Yadav",
       imageSrc: "https://source.unsplash.com/random/80x80/?portrait,woman,manager&sig=60",
       rating: 5,
       timeAgo: "10 days ago",
-      testimonial: `Pehle lagta tha system banana boring hai ab samajh aaya yehi growth ka shortcut hai` // FIX: Changed "" to ``
+      testimonial: `Pehle lagta tha system banana boring hai ab samajh aaya yehi growth ka shortcut hai` 
     },
     {
       name: "Akash Verma",
       imageSrc: "https://source.unsplash.com/random/80x80/?portrait,man,finance&sig=70",
       rating: 5,
       timeAgo: "12 days ago",
-      testimonial: `I dont say this often but kitvault is a lifesaver. Seriously every founder should try this once.` // FIX: Changed "" to ``
+      testimonial: `I dont say this often but kitvault is a lifesaver. Seriously every founder should try this once.` 
     },
     {
       name: "Meera Iyer",
       imageSrc: "https://source.unsplash.com/random/80x80/?portrait,woman,french&sig=80",
       rating: 5,
       timeAgo: "12 hours ago",
-      testimonial: `I was searching for a proposal format at 2am ended up buying kitvault best decision ever` // FIX: Changed "" to ``
+      testimonial: `I was searching for a proposal format at 2am ended up buying kitvault best decision ever` 
     },
     {
       name: "Rohan Patel",
       imageSrc: "https://source.unsplash.com/random/80x80/?portrait,man,japanese&sig=90",
       rating: 5,
       timeAgo: "4 days ago",
-      testimonial: `Honestly didn't expect it to be this good. Templates are clean simple and super useful` // FIX: Changed "" to ``
+      testimonial: `Honestly didn't expect it to be this good. Templates are clean simple and super useful` 
     },
   ];
 
@@ -417,7 +417,7 @@ export default function StartupVaultLanding() {
         <div className="max-w-3xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-black text-center mb-12">Frequently Asked Questions</h2>
           <div className="space-y-4">
-            {[{q: "What exactly is the Startup Template Vault?", a: "It's an all-in-one library of 1,000+ editable templates covering every part of your business — finance, marketing, HR, sales, and operations. Everything is plug-and-play, designed to save you weeks of setup time."}, {q: "Are the templates editable?", a: "Yes. Every file is 100% editable — you can customize names, branding, numbers, and workflows directly in Notion, Google Sheets, Docs, or Canva."}, {q: "Do I need any special software to use it?", a: "No. All templates are compatible with free tools like Notion, Google Workspace, and Canva — so you can start right away without buying extra software."}, {q: "Can I use these templates for my clients or agency projects?", a: "Absolutely. You can use them internally for your business or to deliver work for clients, as long as you don't resell or redistribute the templates as your own product."}, {q: "Is this only for Indian founders?", a: "No. The vault is built for global founders — everything inside is business-ready anywhere, with India-specific formats just included as a bonus."}, {q: "How do I get access after purchase?", a: "Once you complete your purchase, you'll instantly receive an access link via email. No waiting — open, duplicate, and start using your templates within minutes."}, {q: "Will I get updates or new templates later?", a: "Yes. We periodically add new templates and improvements — and everyone who's purchased gets free lifetime access to all future updates."}].map((faq, index) => (
+            {[{q: "What exactly is the Startup Template Vault?", a: `It's an all-in-one library of 1,000+ editable templates covering every part of your business — finance, marketing, HR, sales, and operations. Everything is plug-and-play, designed to save you weeks of setup time.`}, {q: "Are the templates editable?", a: `Yes. Every file is 100% editable — you can customize names, branding, numbers, and workflows directly in Notion, Google Sheets, Docs, or Canva.`}, {q: "Do I need any special software to use it?", a: `No. All templates are compatible with free tools like Notion, Google Workspace, and Canva — so you can start right away without buying extra software.`}, {q: "Can I use these templates for my clients or agency projects?", a: `Absolutely. You can use them internally for your business or to deliver work for clients, as long as you don't resell or redistribute the templates as your own product.`}, {q: "Is this only for Indian founders?", a: `No. The vault is built for global founders — everything inside is business-ready anywhere, with India-specific formats just included as a bonus.`}, {q: "How do I get access after purchase?", a: `Once you complete your purchase, you'll instantly receive an access link via email. No waiting — open, duplicate, and start using your templates within minutes.`}, {q: "Will I get updates or new templates later?", a: `Yes. We periodically add new templates and improvements — and everyone who's purchased gets free lifetime access to all future updates.`}].map((faq, index) => (
               <div key={index} className="bg-gradient-to-br from-zinc-900 to-black rounded-xl border border-zinc-800 overflow-hidden">
                 <button onClick={() => toggleFaq(index)} className="w-full p-6 text-left flex justify-between items-center hover:bg-zinc-800 transition">
                   <span className="font-bold text-lg pr-4">{faq.q}</span>
@@ -465,7 +465,7 @@ export default function StartupVaultLanding() {
               <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Sales & CRM</h4><ul className="space-y-2 text-gray-400"><li>• Discovery call script and client proposal deck</li><li>• Pipeline tracker and follow-up cadence sheets</li><li>• Pricing calculator and discount approval note</li></ul></div>
               <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Operations & Project Management</h4><ul className="space-y-2 text-gray-400"><li>• SOP templates, task matrices, and RACI chart</li><li>• Sprint board, QA checklist, and handover doc</li><li>• Vendor onboarding & assessment forms</li></ul></div>
               <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Legal & Compliance (Lightweight)</h4><ul className="space-y-2 text-gray-400"><li>• NDA, NCA, and basic service agreement</li><li>• Privacy policy starter and website terms baseline</li><li>• Incident register and data request log</li></ul></div>
-              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Product & Research</h4><ul className="space-y-2 text-gray-400"><li>• PRD, roadmap, and feature brief templates</li><li>• UX research plan and interview note sheets</li><li>• Bug log and release note tracker</li></ul></div>
+              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Product & Research</h4><ul className="space-y-2 text-gray-400"><li>• PRD, roadmap, and feature brief templates</li><li>• UX research plan and interview note sheets</li><li>• • Bug log and release note tracker</li></ul></div>
               
               {/* MODIFIED CTA TO REDIRECT TO PAYMENT PAGE */}
               <div className="pt-6">
