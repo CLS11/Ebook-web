@@ -1,0 +1,13 @@
+[build]
+  # The command to run your build
+  command = "next build"
+
+# Next.js specific settings
+# This block tells Netlify to use the official Next.js plugin
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
