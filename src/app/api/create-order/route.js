@@ -1,24 +1,25 @@
+import { NextResponse } from 'next/server';
 import Razorpay from 'razorpay';
-import { prisma, RAZORPAY_CONFIG } from '../../lib/services';
+import { PrismaClient } from '@prisma/client';
 
-// Initialize Razorpay with secret keys
-const razorpay = new Razorpay(RAZORPAY_CONFIG);
+const prisma = new PrismaClient();
 
-export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ message: 'Method Not Allowed' });
-  }
+const razorpay = new Razorpay({
+  key_id: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+  key_secret: process.env.RAZORPAY_KEY_SECRET,
+});
 
-  const { name, email, phone, amount } = req.body;
-
+export async function POST(request) {
   try {
-    // 1. Create PENDING Order in your Vercel database
+    const { name, email, phone, amount } = await request.json();
+
+    // 1. Create PENDING Order in database
     const newOrder = await prisma.order.create({
       data: {
         name,
         email,
         phone,
-        amount, // In paise
+        amount,
         payment_status: 'PENDING',
       },
     });
@@ -27,27 +28,35 @@ export default async function handler(req, res) {
     const razorpayOptions = {
       amount: amount,
       currency: 'INR',
-      receipt: newOrder.id, // Links RZP order to your Prisma ID
-      payment_capture: 1, 
+      receipt: newOrder.id,
+      payment_capture: 1,
     };
 
     const razorpayOrder = await razorpay.orders.create(razorpayOptions);
 
-    // 3. Update your database with Razorpay's Order ID
+    // 3. Update database with Razorpay Order ID
     await prisma.order.update({
       where: { id: newOrder.id },
       data: { razorpay_order_id: razorpayOrder.id },
     });
 
-    // 4. Send public data to the Frontend to open the checkout modal
-    res.status(200).json({
+    // 4. Return order details
+    return NextResponse.json({
       orderId: razorpayOrder.id,
-      keyId: RAZORPAY_CONFIG.key_id, 
+      keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
       amount: razorpayOrder.amount,
       currency: razorpayOrder.currency,
+      customerDetails: {
+        name,
+        email,
+        phone,
+      },
     });
   } catch (error) {
     console.error('Create Order Failed:', error);
-    res.status(500).json({ error: 'Failed to initiate payment. Internal server error.' });
+    return NextResponse.json(
+      { error: 'Failed to initiate payment' },
+      { status: 500 }
+    );
   }
 }

@@ -1,5 +1,5 @@
 import { PrismaClient } from '@prisma/client';
-// import { Resend } from 'resend'; // Will be added once key is available
+import { Resend } from 'resend'; 
 
 // Initialize Prisma Client
 // Use a global variable in development to prevent multiple instances
@@ -14,5 +14,5 @@ export const RAZORPAY_CONFIG = {
     key_secret: process.env.RAZORPAY_KEY_SECRET,
 };
 
-// Placeholder for Resend, to be fully integrated later
-// export const resend = new Resend(process.env.RESEND_API_KEY);
+
+export const resend = new Resend(process.env.RESEND_API_KEY);
