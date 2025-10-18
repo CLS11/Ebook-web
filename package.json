@@ -11,12 +11,13 @@
   "dependencies": {
     "@netlify/plugin-nextjs": "^5.14.0",
     "@prisma/client": "^6.17.1",
+    "@react-email/render": "^1.4.0",
     "lucide-react": "^0.544.0",
     "next": "15.5.4",
     "razorpay": "^2.9.6",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "resend": "^6.1.3"
+    "resend": "^6.2.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
