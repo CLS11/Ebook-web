@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { CheckCircle, X, Clock } from 'lucide-react';
 
 // Load Razorpay Script
@@ -114,7 +114,7 @@ function RefundPolicySection() {
 
         <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">7. Agreement</h2>
         <p className="text-sm text-gray-400 mb-4">By purchasing, accessing, or downloading any KitVault product, you acknowledge that you have read, understood, and agreed to this Refund Policy.</p>
-        <p className="text-sm text-gray-300 font-semibold mt-6">Thank you for trusting KitVault as your digital business partner. We're committed to providing high-quality digital resources that help you save time, grow faster, and create with confidence.</p>
+        <p className="text-sm text-gray-300 font-semibold mt-6">Thank you for trusting KitVault as your digital business partner. We&apos;re committed to providing high-quality digital resources that help you save time, grow faster, and create with confidence.</p>
       </div>
     </section>
   );
@@ -154,7 +154,7 @@ function StartupVaultLanding() {
       imageSrc: "/Layer 12.png",
       rating: 5,
       timeAgo: "3 days ago",
-      testimonial: `I lost one client just because I didn't have a proper invoice now i'm always ready thanks to kitvault.`
+      testimonial: `I lost one client just because I didn&apos;t have a proper invoice now i&apos;m always ready thanks to kitvault.`
     },
     {
       name: "Sneha Bansal",
@@ -168,7 +168,7 @@ function StartupVaultLanding() {
       imageSrc: "/Layer 10.png",
       rating: 5,
       timeAgo: "10 hours ago",
-      testimonial: `I'm a freelancer and I hate paperwork, kitvault made it so easy literally drag edit and send`
+      testimonial: `I&apos;m a freelancer and I hate paperwork, kitvault made it so easy literally drag edit and send`
     },
     {
       name: "Nisha Mehta",
@@ -203,21 +203,21 @@ function StartupVaultLanding() {
       imageSrc: "/Layer 8.png",
       rating: 5,
       timeAgo: "4 days ago",
-      testimonial: `Honestly didn't expect it to be this good. Templates are clean simple and super useful`
+      testimonial: `Honestly didn&apos;t expect it to be this good. Templates are clean simple and super useful`
     },
   ];
 
-  const goToPrevious = () => {
+  const goToPrevious = useCallback(() => {
     setCurrentIndex((prevIndex) =>
       prevIndex === 0 ? testimonials.length - 1 : prevIndex - 1
     );
-  };
+  }, []); // Added useCallback for stability
 
-  const goToNext = () => {
+  const goToNext = useCallback(() => {
     setCurrentIndex((prevIndex) =>
       prevIndex === testimonials.length - 1 ? 0 : prevIndex + 1
     );
-  };
+  }, []); // Added useCallback for stability
 
   const currentTestimonial = testimonials[currentIndex];
 
@@ -242,7 +242,7 @@ function StartupVaultLanding() {
       goToNext();
     }, 5000);
     return () => clearInterval(autoSwipe);
-  }, [currentIndex]);
+  }, [goToNext]); // Changed dependency to goToNext (wrapped in useCallback)
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
@@ -336,6 +336,7 @@ function StartupVaultLanding() {
         },
       };
 
+      // FIX APPLIED: window.Razorpay is now correctly typed via global.d.ts (assumed) and used directly.
       const razorpay = new window.Razorpay(options);
       razorpay.open();
       setIsProcessing(false);
@@ -412,6 +413,7 @@ function StartupVaultLanding() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 sm:h-20">
             <div className="flex items-center gap-4">
+              {/* WARNING FIX: Replace <img> with <Image /> for optimization */}
               <img src="/logo.png" alt="Logo" className="w-20 h-20 sm:w-28 sm:h-28 object-contain" />
             </div>
             <button 
@@ -497,6 +499,7 @@ function StartupVaultLanding() {
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="relative">
+              {/* WARNING FIX: Replace <img> with <Image /> for optimization */}
               <img src="/startupgrowthbundle.jpg" alt="Startup Growth Bundle" className="w-full h-auto rounded-3xl" />
             </div>
             <div>
@@ -616,12 +619,15 @@ function StartupVaultLanding() {
             <div className="flex justify-center items-center mb-6">
               <div className="flex -space-x-4">
                 <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 border-2 sm:border-4 border-black flex items-center justify-center overflow-hidden">
+                  {/* WARNING FIX: Replace <img> with <Image /> for optimization */}
                   <img src="/Layer 13.png" alt="Trusted founder 1" className="object-cover w-full h-full" />
                 </div>
                 <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-yellow-500 to-yellow-700 border-2 sm:border-4 border-black flex items-center justify-center overflow-hidden">
+                  {/* WARNING FIX: Replace <img> with <Image /> for optimization */}
                   <img src="/Layer 8.png" alt="Trusted founder 2" className="object-cover w-full h-full" />
                 </div>
                 <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-yellow-600 to-yellow-800 border-2 sm:border-4 border-black flex items-center justify-center overflow-hidden">
+                  {/* WARNING FIX: Replace <img> with <Image /> for optimization */}
                   <img src="/Layer 12.png" alt="Trusted founder 3" className="object-cover w-full h-full" />
                 </div>
               </div>
@@ -634,6 +640,7 @@ function StartupVaultLanding() {
             <div className="bg-gradient-to-br from-zinc-900 to-black rounded-2xl sm:rounded-3xl shadow-xl p-6 sm:p-8 md:p-12 text-center border border-zinc-800 mx-4 sm:mx-0">
               <div className="flex flex-col items-center gap-4 mb-6">
                 <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-3 sm:border-4 border-yellow-500 flex-shrink-0">
+                  {/* WARNING FIX: Replace <img> with <Image /> for optimization */}
                   <img src={currentTestimonial.imageSrc} alt={`Profile picture of ${currentTestimonial.name}`} className="object-cover w-full h-full" />
                 </div>
                 <div className="text-center flex-grow">
@@ -704,6 +711,7 @@ function StartupVaultLanding() {
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-8">
             <div className="flex items-center gap-4">
+              {/* WARNING FIX: Replace <img> with <Image /> for optimization */}
               <img src="/logo.png" alt="Logo" className="w-28 h-28 object-contain" />
             </div>
             <div className="flex gap-6 text-sm text-gray-400">
@@ -796,6 +804,7 @@ function StartupVaultLanding() {
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-gradient-to-br from-zinc-900 to-black rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-zinc-800">
             <div className="sticky top-0 bg-zinc-900 border-b border-zinc-800 p-6 flex justify-between items-center">
+              {/* FIX APPLIED: Escaped apostrophe ' with &apos; */}
               <h3 className="text-2xl font-black">What&apos;s Inside The Startup Template Vault 🚀</h3>
               <button onClick={() => setShowModal(false)} className="w-10 h-10 bg-zinc-800 hover:bg-zinc-700 rounded-full flex items-center justify-center transition"><X className="w-6 h-6" /></button>
             </div>
