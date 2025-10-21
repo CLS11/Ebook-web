@@ -13,10 +13,119 @@ const loadRazorpayScript = (): Promise<boolean> => {
   });
 };
 
+function TermsPrivacySection() {
+  return (
+    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-black" id="terms-privacy">
+      <div className="max-w-4xl mx-auto">
+        <h1 className="text-3xl sm:text-4xl font-black text-yellow-500 mb-2">Privacy Policy & Copyright Policy</h1>
+        <p className="text-xs sm:text-sm text-gray-400 mb-8 sm:mb-10">Effective Date: 1st July 2025</p>
+
+        <p className="text-sm sm:text-base text-gray-300 mb-6 sm:mb-8">
+          Welcome to <strong>KitVault</strong>, offering ready-to-use business templates, resources, and educational materials for startups, entrepreneurs, and freelancers. Your privacy and trust are extremely important to us.
+        </p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">1. Information We Collect</h2>
+        <h3 className="text-lg font-semibold mb-2 text-yellow-500/80">A. Information You Provide</h3>
+        <p className="text-sm text-gray-400 mb-2">We collect personal information when you create an account, place orders, or contact support.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">2. How We Use Your Information</h2>
+        <ul className="list-disc list-inside space-y-1 text-sm text-gray-400 ml-4 mb-4">
+          <li>Process orders and deliver digital downloads</li>
+          <li>Send receipts and order confirmations</li>
+          <li>Provide customer support</li>
+          <li>Improve website performance</li>
+        </ul>
+        <p className="text-sm text-gray-400 font-semibold mb-4">We do not sell or rent your personal information to any third party.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">3. Payment and Data Security</h2>
+        <p className="text-sm text-gray-400 mb-4">All transactions are securely processed by Razorpay. We do not store your payment information.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">4. Copyright and Content Ownership</h2>
+        <p className="text-sm text-gray-400 mb-4">KitVault offers digital materials that are originally created or modified by our team. If you believe any content infringes your rights, contact us at <strong>docucore7@gmail.com</strong>.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">5. Contact Us</h2>
+        <p className="text-sm text-gray-300 font-semibold">
+          KitVault<br />
+          Operated by Blueskript Technologies<br />
+          📧 docucore7@gmail.com
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function RefundPolicySection() {
+  return (
+    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-black" id="refund-policy">
+      <div className="max-w-4xl mx-auto">
+        <h1 className="text-3xl sm:text-4xl font-black text-yellow-500 mb-2">Refund Policy</h1>
+        <p className="text-xs sm:text-sm text-gray-400 mb-8 sm:mb-10">Effective Date: 1st July 2025</p>
+
+        <p className="text-sm sm:text-base text-gray-300 mb-6 sm:mb-8">
+          Thank you for choosing KitVault, powered by Blueskript Technologies. We appreciate your trust in our digital products and are committed to ensuring a smooth and transparent purchase experience.
+        </p>
+        <p className="text-sm sm:text-base text-gray-300 mb-6 sm:mb-8">
+          Please read this Refund Policy carefully before making a purchase. By completing a transaction on our website, you agree to the terms outlined below.
+        </p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">1. Digital Product Policy</h2>
+        <p className="text-sm text-gray-400 mb-4">All KitVault products—including templates, guides, toolkits, and digital downloads—are non-tangible and instantly accessible upon purchase. Once a digital file or bundle has been delivered, accessed, or downloaded, all sales are considered final and non-refundable.</p>
+        <p className="text-sm text-gray-400 mb-4">This policy helps us protect the intellectual property of our creators and maintain fair access for all customers.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">2. No Returns or Exchanges</h2>
+        <p className="text-sm text-gray-400 mb-4">Because our products are digital in nature:</p>
+        <ul className="list-disc list-inside space-y-1 text-sm text-gray-400 ml-4 mb-4">
+          <li>We do not accept returns, cancellations, or exchanges once payment is confirmed.</li>
+          <li>Please review all product descriptions, previews, and inclusions carefully before completing your purchase.</li>
+        </ul>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">3. Eligible Refunds (Exceptional Cases Only)</h2>
+        <p className="text-sm text-gray-400 mb-2">Refunds may be considered only under the following circumstances:</p>
+        <ol className="list-decimal list-inside space-y-1 text-sm text-gray-400 ml-4 mb-4">
+          <li><strong>Duplicate Purchase:</strong> If you accidentally purchased the same item twice using the same email or payment account.</li>
+          <li><strong>Technical Issue:</strong> If you were unable to download your product due to a verified technical error on our side (e.g., broken link, corrupted file).</li>
+        </ol>
+        <p className="text-sm text-gray-400 mb-4">If approved, refunds will be processed to your original payment method within 5–7 business days.</p>
+        <p className="text-sm text-gray-400 mb-2">To request a review, you must contact us within 7 days of the transaction and include:</p>
+        <ul className="list-disc list-inside space-y-1 text-sm text-gray-400 ml-4 mb-4">
+          <li>Your order ID</li>
+          <li>Registered email address</li>
+          <li>A brief explanation of the issue</li>
+          <li>Proof of duplicate payment (if applicable)</li>
+        </ul>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">4. Non-Refundable Circumstances</h2>
+        <p className="text-sm text-gray-400 mb-2">Refunds will not be provided in the following cases:</p>
+        <ul className="list-disc list-inside space-y-1 text-sm text-gray-400 ml-4 mb-4">
+          <li>You changed your mind after purchase.</li>
+          <li>You expected functionality or content not mentioned in the product description.</li>
+          <li>You downloaded or accessed the files successfully.</li>
+          <li>You purchased from the wrong account or device.</li>
+          <li>Misunderstanding of how the product works or is intended to be used.</li>
+        </ul>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">5. Technical Support</h2>
+        <p className="text-sm text-gray-400 mb-4">If you face any difficulty accessing or using your files, our support team will assist you promptly. We aim to ensure that every product you purchase functions correctly and meets its description.</p>
+        <p className="text-sm text-gray-400 mb-4">📧 Support Email: <strong>docucore7@gmail.com</strong></p>
+        <p className="text-sm text-gray-400 mb-4">Our team typically responds within 24–48 business hours.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">6. Policy Updates</h2>
+        <p className="text-sm text-gray-400 mb-4">Blueskript Technologies reserves the right to update or modify this refund policy at any time. Any changes will take effect immediately upon posting on the KitVault website. We encourage users to review this page periodically to stay informed.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">7. Agreement</h2>
+        <p className="text-sm text-gray-400 mb-4">By purchasing, accessing, or downloading any KitVault product, you acknowledge that you have read, understood, and agreed to this Refund Policy.</p>
+        <p className="text-sm text-gray-300 font-semibold mt-6">Thank you for trusting KitVault as your digital business partner. We're committed to providing high-quality digital resources that help you save time, grow faster, and create with confidence.</p>
+      </div>
+    </section>
+  );
+}
+
 function StartupVaultLanding() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [showModal, setShowModal] = useState(false);
   const [showPaymentForm, setShowPaymentForm] = useState(false);
+  const [showTerms, setShowTerms] = useState(false);
+  const [showRefund, setShowRefund] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isProcessing, setIsProcessing] = useState(false);
   const [formData, setFormData] = useState({
@@ -30,7 +139,7 @@ function StartupVaultLanding() {
     seconds: 0
   });
 
-  const PRODUCT_PRICE = 29900; // ₹299 in paise
+  const PRODUCT_PRICE = 29900;
 
   const testimonials = [
     {
@@ -155,7 +264,6 @@ function StartupVaultLanding() {
     setIsProcessing(true);
 
     try {
-      // Load Razorpay script
       const scriptLoaded = await loadRazorpayScript();
       if (!scriptLoaded) {
         alert('Failed to load payment gateway. Please refresh and try again.');
@@ -163,7 +271,6 @@ function StartupVaultLanding() {
         return;
       }
 
-      // Create order on backend
       const orderResponse = await fetch('/api/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -181,7 +288,6 @@ function StartupVaultLanding() {
         throw new Error(orderData.error || 'Failed to create order');
       }
 
-      // Razorpay checkout options
       const options = {
         key: orderData.keyId,
         amount: orderData.amount,
@@ -198,7 +304,6 @@ function StartupVaultLanding() {
           color: '#fbbf24',
         },
         handler: async function (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) {
-          // Verify payment on backend
           try {
             const verifyResponse = await fetch('/api/verify-payment', {
               method: 'POST',
@@ -242,9 +347,46 @@ function StartupVaultLanding() {
     }
   };
 
+  if (showTerms) {
+    return (
+      <div className="min-h-screen bg-black text-white">
+        <nav className="fixed top-0 w-full bg-black/90 backdrop-blur-md z-40 border-b border-zinc-800">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-between items-center h-16">
+              <button onClick={() => setShowTerms(false)} className="flex items-center gap-2 text-yellow-500 hover:text-yellow-400">
+                <span>← Back to Home</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+        <div className="pt-16">
+          <TermsPrivacySection />
+        </div>
+      </div>
+    );
+  }
+
+  if (showRefund) {
+    return (
+      <div className="min-h-screen bg-black text-white">
+        <nav className="fixed top-0 w-full bg-black/90 backdrop-blur-md z-40 border-b border-zinc-800">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-between items-center h-16">
+              <button onClick={() => setShowRefund(false)} className="flex items-center gap-2 text-yellow-500 hover:text-yellow-400">
+                <span>← Back to Home</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+        <div className="pt-16">
+          <RefundPolicySection />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-black text-white">
-      {/* Top Timer Banner */}
       <div className="fixed top-0 w-full bg-gradient-to-r from-yellow-400 to-yellow-300 z-50 py-3 px-4">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2 sm:gap-4 text-black font-bold text-xs sm:text-sm">
@@ -266,7 +408,6 @@ function StartupVaultLanding() {
         </div>
       </div>
 
-      {/* Navigation */}
       <nav className="fixed top-16 sm:top-12 w-full bg-black/90 backdrop-blur-md z-40 border-b border-zinc-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 sm:h-20">
@@ -283,7 +424,6 @@ function StartupVaultLanding() {
         </div>
       </nav>
 
-      {/* Hero Section */}
       <section className="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 items-center">
@@ -325,36 +465,34 @@ function StartupVaultLanding() {
         </div>
       </section>
 
-      {/* Who is this for? */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-zinc-950">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-black text-center mb-12">Built for people who want to start, and move fast</h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-gradient-to-br from-zinc-900 to-black p-8 rounded-2xl border border-gray-800 hover:border-yellow-500 transition group">
-              <div className="text-5xl mb-4 group-hover:scale-110 transition-transform">🚀</div>
-              <h3 className="text-xl font-bold mb-3">New founders who do not know where to begin</h3>
-              <p className="text-gray-400">Skip the confusion. Get 1,000+ ready-to-use templates that show you exactly what to do, step by step.</p>
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-zinc-950">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-black text-center mb-10">Built for people who want to start, and move fast</h2>
+          <div className="grid md:grid-cols-2 gap-5">
+            <div className="bg-gradient-to-br from-zinc-900 to-black p-6 rounded-2xl border border-gray-800 hover:border-yellow-500 transition group">
+              <div className="text-4xl mb-3 group-hover:scale-110 transition-transform bg-gradient-to-br from-yellow-400 to-yellow-600 bg-clip-text text-transparent">🚀</div>
+              <h3 className="text-lg font-bold mb-2">New founders who do not know where to begin</h3>
+              <p className="text-gray-400 text-sm">Skip the confusion. Get 1,000+ ready-to-use templates that show you exactly what to do, step by step.</p>
             </div>
-            <div className="bg-gradient-to-br from-zinc-900 to-black p-8 rounded-2xl border border-gray-800 hover:border-yellow-500 transition group">
-              <div className="text-5xl mb-4 group-hover:scale-110 transition-transform">⚡</div>
-              <h3 className="text-xl font-bold mb-3">Solo builders who want done-for-you docs</h3>
-              <p className="text-gray-400">Save weeks of work with plug-and-play sheets, contracts, and brand kits you can use right away.</p>
+            <div className="bg-gradient-to-br from-zinc-900 to-black p-6 rounded-2xl border border-gray-800 hover:border-yellow-500 transition group">
+              <div className="text-4xl mb-3 group-hover:scale-110 transition-transform bg-gradient-to-br from-yellow-400 to-yellow-600 bg-clip-text text-transparent">⚡</div>
+              <h3 className="text-lg font-bold mb-2">Solo builders who want done-for-you docs</h3>
+              <p className="text-gray-400 text-sm">Save weeks of work with plug-and-play sheets, contracts, and brand kits you can use right away.</p>
             </div>
-            <div className="bg-gradient-to-br from-zinc-900 to-black p-8 rounded-2xl border border-gray-800 hover:border-yellow-500 transition group">
-              <div className="text-5xl mb-4 group-hover:scale-110 transition-transform">👥</div>
-              <h3 className="text-xl font-bold mb-3">Small teams that need proven formats, not blank pages</h3>
-              <p className="text-gray-400">Stop starting from scratch. Use industry-tested frameworks built by founders, marketers, and operators.</p>
+            <div className="bg-gradient-to-br from-zinc-900 to-black p-6 rounded-2xl border border-gray-800 hover:border-yellow-500 transition group">
+              <div className="text-4xl mb-3 group-hover:scale-110 transition-transform bg-gradient-to-br from-yellow-400 to-yellow-600 bg-clip-text text-transparent">👥</div>
+              <h3 className="text-lg font-bold mb-2">Small teams that need proven formats</h3>
+              <p className="text-gray-400 text-sm">Stop starting from scratch. Use industry-tested frameworks built by founders, marketers, and operators.</p>
             </div>
-            <div className="bg-gradient-to-br from-zinc-900 to-black p-8 rounded-2xl border border-gray-800 hover:border-yellow-500 transition group">
-              <div className="text-5xl mb-4 group-hover:scale-110 transition-transform">📊</div>
-              <h3 className="text-xl font-bold mb-3">Agencies & startups that want ready-to-use business systems</h3>
-              <p className="text-gray-400">From client proposals to project trackers — everything you need to run operations smoothly, built and formatted for instant use.</p>
+            <div className="bg-gradient-to-br from-zinc-900 to-black p-6 rounded-2xl border border-gray-800 hover:border-yellow-500 transition group">
+              <div className="text-4xl mb-3 group-hover:scale-110 transition-transform bg-gradient-to-br from-yellow-400 to-yellow-600 bg-clip-text text-transparent">📊</div>
+              <h3 className="text-lg font-bold mb-2">Agencies & startups that want business systems</h3>
+              <p className="text-gray-400 text-sm">From client proposals to project trackers — everything you need to run operations smoothly.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Product Section */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -428,7 +566,6 @@ function StartupVaultLanding() {
         </div>
       </section>
 
-      {/* Rest of sections remain the same - continuing with Step Flow */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-zinc-950">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-black text-center mb-16">Simple 4-Step Flow</h2>
@@ -473,7 +610,6 @@ function StartupVaultLanding() {
         </div>
       </section>
 
-      {/* Testimonials */}
       <section className="relative py-20 px-4 sm:px-6 lg:px-8 bg-zinc-950 overflow-hidden">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
@@ -490,7 +626,7 @@ function StartupVaultLanding() {
                 </div>
               </div>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-2">Trusted by <span className="text-yellow-500">3000+</span> Startup Founders</h2>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-2">Trusted by <span className="text-yellow-500">1000+</span> Startup Founders</h2>
             <p className="text-gray-400 text-base sm:text-lg">Real results from real people</p>
           </div>
 
@@ -539,7 +675,6 @@ function StartupVaultLanding() {
         </div>
       </section>
 
-      {/* FAQ */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-zinc-950">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-black text-center mb-12">Frequently Asked Questions</h2>
@@ -565,7 +700,6 @@ function StartupVaultLanding() {
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="py-12 px-4 sm:px-6 lg:px-8 bg-black border-t border-zinc-800">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-8">
@@ -573,8 +707,8 @@ function StartupVaultLanding() {
               <img src="/logo.png" alt="Logo" className="w-28 h-28 object-contain" />
             </div>
             <div className="flex gap-6 text-sm text-gray-400">
-              <a href="/terms-privacy" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">Terms & Privacy</a>
-              <a href="#" className="hover:text-white transition">Refund</a>
+              <button onClick={() => setShowTerms(true)} className="hover:text-white transition">Terms & Privacy</button>
+              <button onClick={() => setShowRefund(true)} className="hover:text-white transition">Refund</button>
             </div>
           </div>
           <div className="text-center text-sm text-gray-500">
@@ -583,7 +717,6 @@ function StartupVaultLanding() {
         </div>
       </footer>
 
-      {/* Payment Form Modal */}
       {showPaymentForm && (
         <div className="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-gradient-to-br from-zinc-900 to-black rounded-3xl max-w-md w-full border border-yellow-500">
@@ -659,7 +792,6 @@ function StartupVaultLanding() {
         </div>
       )}
 
-      {/* Product Details Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-gradient-to-br from-zinc-900 to-black rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-zinc-800">

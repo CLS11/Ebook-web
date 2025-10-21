@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { PrismaClient } from '@prisma/client';
 import { Resend } from 'resend';
+import Razorpay from 'razorpay';
 
 const prisma = new PrismaClient();
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -19,25 +20,47 @@ export async function POST(request) {
 
     const isSignatureValid = expectedSignature === razorpay_signature;
 
-    // 2. Update Database
-    const status = isSignatureValid ? 'COMPLETED' : 'FAILED';
+    if (!isSignatureValid) {
+      return NextResponse.json({ 
+        verified: false, 
+        message: 'Payment verification failed.' 
+      }, { status: 400 });
+    }
 
-    const updatedOrder = await prisma.order.update({
-      where: { razorpay_order_id: razorpay_order_id },
+    // 2. Fetch payment details from Razorpay to get customer info
+    const razorpay = new Razorpay({
+      key_id: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+      key_secret: process.env.RAZORPAY_KEY_SECRET,
+    });
+
+    const payment = await razorpay.payments.fetch(razorpay_payment_id);
+    
+    // Extract customer details
+    const customerEmail = payment.email;
+    const customerName = payment.notes?.name || payment.email.split('@')[0];
+    const customerPhone = payment.contact || '';
+
+    // 3. Save to Database
+    const newOrder = await prisma.order.create({
       data: {
-        payment_status: status,
+        name: customerName,
+        email: customerEmail,
+        phone: customerPhone,
+        amount: payment.amount,
+        payment_status: 'COMPLETED',
+        razorpay_order_id: razorpay_order_id,
         razorpay_payment_id: razorpay_payment_id,
         razorpay_signature: razorpay_signature,
       },
     });
 
-    // 3. Send Email if payment successful
-    if (isSignatureValid) {
-      const driveLink = process.env.DRIVE_LINK_URL;
-      
-      await resend.emails.send({
-        from: 'KitVault <kitvault.05@gmail.com>',
-        to: [updatedOrder.email],
+    // 4. Send Email
+    const driveLink = process.env.DRIVE_LINK_URL;
+    
+    try {
+      const { data, error } = await resend.emails.send({
+        from: 'KitVault <onboarding@resend.dev>', // Use Resend's default domain
+        to: [customerEmail],
         subject: '🎉 Your Exclusive Access Link - KitVault',
         html: `
           <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto;">
@@ -46,7 +69,7 @@ export async function POST(request) {
             </h2>
             
             <div style="padding: 30px; background: #f9fafb; border-radius: 0 0 8px 8px;">
-              <p style="margin-bottom: 5px; font-size: 16px;">Hey ${updatedOrder.name},</p>
+              <p style="margin-bottom: 5px; font-size: 16px;">Hey ${customerName},</p>
               <p style="margin-top: 0; margin-bottom: 20px; font-size: 16px;">
                 Thank you for your purchase — and welcome aboard! 🎉
               </p>
@@ -88,27 +111,27 @@ export async function POST(request) {
               <hr style="border: none; border-top: 1px solid #ddd; margin: 30px 0;" />
               
               <p style="font-size: 0.75em; color: #999; margin-top: 20px;">
-                Order ID: ${updatedOrder.id}<br />
+                Order ID: ${newOrder.id}<br />
                 Payment ID: ${razorpay_payment_id}
               </p>
             </div>
           </div>
         `,
       });
+
+      if (error) {
+        console.error('Resend Error:', error);
+      } else {
+        console.log('Email sent successfully:', data);
+      }
+    } catch (emailError) {
+      console.error('Email Send Error:', emailError);
     }
 
-    // 4. Return response
-    if (isSignatureValid) {
-      return NextResponse.json({ 
-        verified: true, 
-        message: 'Payment successful! Check your email for access link.' 
-      });
-    } else {
-      return NextResponse.json({ 
-        verified: false, 
-        message: 'Payment verification failed.' 
-      }, { status: 400 });
-    }
+    return NextResponse.json({ 
+      verified: true, 
+      message: 'Payment successful! Check your email for access link.' 
+    });
 
   } catch (error) {
     console.error('Verification Error:', error);
