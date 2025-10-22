@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { PrismaClient } from '@prisma/client';
-import { transporter } from '@/'; 
+import { transporter } from '@/*'; 
 import Razorpay from 'razorpay';
 
 // Use a global/singleton pattern for Prisma to prevent multiple instances in development
