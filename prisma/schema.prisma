@@ -23,7 +23,7 @@ enum PaymentStatus {
 model Order {
   id                    String    @id @default(uuid())
   name                  String
-  email                 String    @unique
+  email                 String    
   phone                 String?
   amount                Int
   payment_status        PaymentStatus    @default(PENDING) 

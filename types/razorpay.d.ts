@@ -30,8 +30,10 @@ interface RazorpayInstance {
   close(): void;
 }
 
-interface Window {
-  Razorpay: new (options: RazorpayOptions) => RazorpayInstance;
+declare global {
+  interface Window {
+    Razorpay: new (options: RazorpayOptions) => RazorpayInstance;
+  }
 }
 
-declare const Razorpay: new (options: RazorpayOptions) => RazorpayInstance;
+export {};
