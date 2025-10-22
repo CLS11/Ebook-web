@@ -1,15 +1,7 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
-import { PrismaClient } from '@prisma/client';
-import { transporter } from '@/lib/services'; 
+import { prisma, transporter } from '@/lib/services';
 import Razorpay from 'razorpay';
-
-// Use a global/singleton pattern for Prisma to prevent multiple instances in development
-const globalForPrisma = globalThis;
-const prisma = globalForPrisma.prisma || new PrismaClient();
-
-if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma;
-
 
 export async function POST(request) {
   try {
@@ -31,9 +23,8 @@ export async function POST(request) {
       }, { status: 400 });
     }
 
-    // 2. Fetch payment details from Razorpay to get customer info
+    // 2. Fetch payment details from Razorpay
     const razorpay = new Razorpay({
-      // IMPORTANT: Use NEXT_PUBLIC_RAZORPAY_KEY_ID here to match your original file's logic
       key_id: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID, 
       key_secret: process.env.RAZORPAY_KEY_SECRET,
     });
@@ -63,9 +54,7 @@ export async function POST(request) {
     const driveLink = process.env.DRIVE_LINK_URL;
     
     try {
-      // 2. Nodemailer mail options
       const mailOptions = {
-        // Use the configured email in the transporter or your ENV variable
         from: process.env.SMTP_FROM_EMAIL || 'KitVault <noreply@yourdomain.com>', 
         to: customerEmail,
         subject: '🎉 Your Exclusive Access Link - KitVault',
@@ -126,14 +115,11 @@ export async function POST(request) {
         `,
       };
 
-      // 3. Nodemailer send function
       const info = await transporter.sendMail(mailOptions);
       console.log('Email sent successfully:', info.messageId);
       
     } catch (emailError) {
       console.error('Email Send Error:', emailError);
-      // NOTE: You can choose to throw an error here if email is critical, 
-      // but typically you log the error and proceed to return a success to the client.
     }
 
     return NextResponse.json({ 
