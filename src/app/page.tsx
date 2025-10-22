@@ -120,12 +120,127 @@ function RefundPolicySection() {
   );
 }
 
+function ShippingDeliverySection() {
+  return (
+    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-black" id="shipping-delivery">
+      <div className="max-w-4xl mx-auto">
+        <h1 className="text-3xl sm:text-4xl font-black text-yellow-500 mb-2">Shipping & Delivery Policy</h1>
+        <p className="text-xs sm:text-sm text-gray-400 mb-8 sm:mb-10">Effective Date: 1st July 2025</p>
+
+        <p className="text-sm sm:text-base text-gray-300 mb-6 sm:mb-8">
+          Welcome to KitVault, powered by Blueskript Technologies. We specialize in providing high-quality digital products, templates, and educational kits designed for entrepreneurs, creators, and businesses.
+        </p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">1. Digital Product Delivery</h2>
+        <ul className="list-disc list-inside space-y-2 text-sm text-gray-400 ml-4 mb-4">
+          <li>All products offered by KitVault are digitally delivered via email or secure download link.</li>
+          <li>Upon successful payment, you will receive instant access to your purchased files through the email address or account you used during checkout.</li>
+          <li>You will not receive any physical product or printed material.</li>
+        </ul>
+        <p className="text-sm text-gray-400 mb-4">If you do not receive your download link within 15 minutes of payment, please check your spam or promotions folder. If it&apos;s still missing, contact our support team and we&apos;ll resend your access immediately.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">2. No Physical Shipping</h2>
+        <ul className="list-disc list-inside space-y-2 text-sm text-gray-400 ml-4 mb-4">
+          <li>KitVault does not ship, courier, or deliver any physical goods.</li>
+          <li>Our entire catalog consists of downloadable digital resources — including templates, guides, and digital kits.</li>
+          <li>Since these products are intangible, no shipping fees, delivery time, or logistics are involved.</li>
+        </ul>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">3. Failed or Delayed Delivery</h2>
+        <p className="text-sm text-gray-400 mb-2">While digital access is usually instant, occasional delays may occur due to:</p>
+        <ul className="list-disc list-inside space-y-1 text-sm text-gray-400 ml-4 mb-4">
+          <li>Payment gateway processing time.</li>
+          <li>Internet connectivity or email filtering.</li>
+          <li>Technical issues on our server or user&apos;s end.</li>
+        </ul>
+        <p className="text-sm text-gray-400 mb-4">If you experience any delay or fail to receive your product, please contact us immediately with your order ID and registered email so we can manually verify and resend your access.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">4. Account & Download Access</h2>
+        <ul className="list-disc list-inside space-y-2 text-sm text-gray-400 ml-4 mb-4">
+          <li>Once you&apos;ve completed your purchase, access will be granted to the email ID used during payment.</li>
+          <li>Please ensure you provide a valid and active email address while placing your order.</li>
+          <li>You are responsible for maintaining the confidentiality of your account and downloaded files.</li>
+        </ul>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">5. Contact Us</h2>
+        <p className="text-sm text-gray-300 font-semibold mb-2">
+          For any questions, clarifications, or issues related to product access or delivery, you can reach our support team at:
+        </p>
+        <p className="text-sm text-gray-300 font-semibold">
+          📧 Email: docucore7@gmail.com
+        </p>
+        <p className="text-sm text-gray-400 mt-2">Our team typically responds within 24–48 business hours.</p>
+        <p className="text-sm text-gray-300 mt-6">Thank you for choosing KitVault. We&apos;re committed to ensuring that your digital experience is seamless, secure, and instantly accessible.</p>
+      </div>
+    </section>
+  );
+}
+
+function TermsOfServiceSection() {
+  return (
+    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-black" id="terms-of-service">
+      <div className="max-w-4xl mx-auto">
+        <h1 className="text-3xl sm:text-4xl font-black text-yellow-500 mb-2">Terms of Service</h1>
+        <p className="text-xs sm:text-sm text-gray-400 mb-8 sm:mb-10">Effective Date: 1st July 2025</p>
+
+        <p className="text-sm sm:text-base text-gray-300 mb-6 sm:mb-8">
+          This website is operated by Blueskript Technologies under the brand name KitVault. Throughout the site, the terms &quot;we,&quot; &quot;us,&quot; and &quot;our&quot; refer to KitVault.
+        </p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 1 – ONLINE STORE TERMS</h2>
+        <p className="text-sm text-gray-400 mb-4">By agreeing to these Terms, you represent that you are at least the age of majority in your country or have given consent for your minor dependents to use this site. You may not use our products for any illegal or unauthorized purpose.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 2 – GENERAL CONDITIONS</h2>
+        <p className="text-sm text-gray-400 mb-4">We reserve the right to refuse service to anyone at any time for any reason. You agree not to reproduce, duplicate, copy, sell, or resell any portion of the Service or products without express written permission from us.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 3 – ACCURACY AND TIMELINESS OF INFORMATION</h2>
+        <p className="text-sm text-gray-400 mb-4">We are not responsible if information on this site is inaccurate or outdated. The materials provided are for general informational purposes only.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 4 – MODIFICATIONS TO SERVICE AND PRICES</h2>
+        <p className="text-sm text-gray-400 mb-4">Prices for our digital products are subject to change without notice. We reserve the right to modify, discontinue, or limit access to our services at any time.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 5 – PRODUCTS OR SERVICES</h2>
+        <p className="text-sm text-gray-400 mb-4">All products available through KitVault are digital downloads. No physical items are shipped. All digital products are non-returnable and non-refundable once accessed or downloaded.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 10 – PERSONAL INFORMATION</h2>
+        <p className="text-sm text-gray-400 mb-4">Your submission of personal data through this site is governed by our Privacy Policy.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 12 – PROHIBITED USES</h2>
+        <p className="text-sm text-gray-400 mb-2">You are prohibited from using our site or its content for:</p>
+        <ul className="list-disc list-inside space-y-1 text-sm text-gray-400 ml-4 mb-4">
+          <li>Unlawful purposes</li>
+          <li>Infringement of intellectual property rights</li>
+          <li>Harassment, abuse, or discrimination</li>
+          <li>Uploading malware or viruses</li>
+          <li>Collecting personal information of others</li>
+          <li>Spamming, phishing, or scraping</li>
+        </ul>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 13 – DISCLAIMER OF WARRANTIES & LIMITATION OF LIABILITY</h2>
+        <p className="text-sm text-gray-400 mb-4">All services and digital products are provided &quot;as is&quot; and &quot;as available&quot;. In no event shall Blueskript Technologies be liable for any direct, indirect, incidental, or consequential damages arising from the use of our services.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 18 – GOVERNING LAW</h2>
+        <p className="text-sm text-gray-400 mb-4">These Terms shall be governed by and construed in accordance with the laws of India. All disputes shall fall under the exclusive jurisdiction of courts located in Uttar Pradesh, India.</p>
+
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 20 – CONTACT INFORMATION</h2>
+        <p className="text-sm text-gray-300 font-semibold">
+          Questions about these Terms of Service should be sent to:<br />
+          📧 Email: docucore7@gmail.com<br />
+          🏢 Company: Blueskript Technologies
+        </p>
+      </div>
+    </section>
+  );
+}
+
 function StartupVaultLanding() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [showModal, setShowModal] = useState(false);
   const [showPaymentForm, setShowPaymentForm] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
   const [showRefund, setShowRefund] = useState(false);
+  const [showShipping, setShowShipping] = useState(false);
+  const [showTOS, setShowTOS] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isProcessing, setIsProcessing] = useState(false);
   const [formData, setFormData] = useState({
@@ -154,7 +269,7 @@ function StartupVaultLanding() {
       imageSrc: "/Layer 12.png",
       rating: 5,
       timeAgo: "3 days ago",
-      testimonial: `I lost one client just because I didn&apos;t have a proper invoice now i&apos;m always ready thanks to kitvault.`
+      testimonial: `I lost one client just because I didn't have a proper invoice now i'm always ready thanks to kitvault.`
     },
     {
       name: "Sneha Bansal",
@@ -168,7 +283,7 @@ function StartupVaultLanding() {
       imageSrc: "/Layer 10.png",
       rating: 5,
       timeAgo: "10 hours ago",
-      testimonial: `I&apos;m a freelancer and I hate paperwork, kitvault made it so easy literally drag edit and send`
+      testimonial: `I'm a freelancer and I hate paperwork, kitvault made it so easy literally drag edit and send`
     },
     {
       name: "Nisha Mehta",
@@ -203,7 +318,7 @@ function StartupVaultLanding() {
       imageSrc: "/Layer 8.png",
       rating: 5,
       timeAgo: "4 days ago",
-      testimonial: `Honestly didn&apos;t expect it to be this good. Templates are clean simple and super useful`
+      testimonial: `Honestly didn't expect it to be this good. Templates are clean simple and super useful`
     },
   ];
 
@@ -211,13 +326,13 @@ function StartupVaultLanding() {
     setCurrentIndex((prevIndex) =>
       prevIndex === 0 ? testimonials.length - 1 : prevIndex - 1
     );
-  }, []); // Added useCallback for stability
+  }, []);
 
   const goToNext = useCallback(() => {
     setCurrentIndex((prevIndex) =>
       prevIndex === testimonials.length - 1 ? 0 : prevIndex + 1
     );
-  }, []); // Added useCallback for stability
+  }, []);
 
   const currentTestimonial = testimonials[currentIndex];
 
@@ -242,7 +357,7 @@ function StartupVaultLanding() {
       goToNext();
     }, 5000);
     return () => clearInterval(autoSwipe);
-  }, [goToNext]); // Changed dependency to goToNext (wrapped in useCallback)
+  }, [goToNext]);
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
@@ -336,7 +451,6 @@ function StartupVaultLanding() {
         },
       };
 
-      // FIX APPLIED: window.Razorpay is now correctly typed via global.d.ts (assumed) and used directly.
       const razorpay = new window.Razorpay(options);
       razorpay.open();
       setIsProcessing(false);
@@ -347,6 +461,44 @@ function StartupVaultLanding() {
       setIsProcessing(false);
     }
   };
+
+  if (showShipping) {
+    return (
+      <div className="min-h-screen bg-black text-white">
+        <nav className="fixed top-0 w-full bg-black/90 backdrop-blur-md z-40 border-b border-zinc-800">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-between items-center h-16">
+              <button onClick={() => setShowShipping(false)} className="flex items-center gap-2 text-yellow-500 hover:text-yellow-400">
+                <span>← Back to Home</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+        <div className="pt-16">
+          <ShippingDeliverySection />
+        </div>
+      </div>
+    );
+  }
+
+  if (showTOS) {
+    return (
+      <div className="min-h-screen bg-black text-white">
+        <nav className="fixed top-0 w-full bg-black/90 backdrop-blur-md z-40 border-b border-zinc-800">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-between items-center h-16">
+              <button onClick={() => setShowTOS(false)} className="flex items-center gap-2 text-yellow-500 hover:text-yellow-400">
+                <span>← Back to Home</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+        <div className="pt-16">
+          <TermsOfServiceSection />
+        </div>
+      </div>
+    );
+  }
 
   if (showTerms) {
     return (
@@ -413,7 +565,6 @@ function StartupVaultLanding() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 sm:h-20">
             <div className="flex items-center gap-4">
-              {/* WARNING FIX: Replace <img> with <Image /> for optimization */}
               <img src="/logo.png" alt="Logo" className="w-20 h-20 sm:w-28 sm:h-28 object-contain" />
             </div>
             <button 
@@ -499,7 +650,6 @@ function StartupVaultLanding() {
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="relative">
-              {/* WARNING FIX: Replace <img> with <Image /> for optimization */}
               <img src="/startupgrowthbundle.jpg" alt="Startup Growth Bundle" className="w-full h-auto rounded-3xl" />
             </div>
             <div>
@@ -619,15 +769,12 @@ function StartupVaultLanding() {
             <div className="flex justify-center items-center mb-6">
               <div className="flex -space-x-4">
                 <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 border-2 sm:border-4 border-black flex items-center justify-center overflow-hidden">
-                  {/* WARNING FIX: Replace <img> with <Image /> for optimization */}
                   <img src="/Layer 13.png" alt="Trusted founder 1" className="object-cover w-full h-full" />
                 </div>
                 <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-yellow-500 to-yellow-700 border-2 sm:border-4 border-black flex items-center justify-center overflow-hidden">
-                  {/* WARNING FIX: Replace <img> with <Image /> for optimization */}
                   <img src="/Layer 8.png" alt="Trusted founder 2" className="object-cover w-full h-full" />
                 </div>
                 <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-yellow-600 to-yellow-800 border-2 sm:border-4 border-black flex items-center justify-center overflow-hidden">
-                  {/* WARNING FIX: Replace <img> with <Image /> for optimization */}
                   <img src="/Layer 12.png" alt="Trusted founder 3" className="object-cover w-full h-full" />
                 </div>
               </div>
@@ -640,7 +787,6 @@ function StartupVaultLanding() {
             <div className="bg-gradient-to-br from-zinc-900 to-black rounded-2xl sm:rounded-3xl shadow-xl p-6 sm:p-8 md:p-12 text-center border border-zinc-800 mx-4 sm:mx-0">
               <div className="flex flex-col items-center gap-4 mb-6">
                 <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-3 sm:border-4 border-yellow-500 flex-shrink-0">
-                  {/* WARNING FIX: Replace <img> with <Image /> for optimization */}
                   <img src={currentTestimonial.imageSrc} alt={`Profile picture of ${currentTestimonial.name}`} className="object-cover w-full h-full" />
                 </div>
                 <div className="text-center flex-grow">
@@ -711,12 +857,13 @@ function StartupVaultLanding() {
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-8">
             <div className="flex items-center gap-4">
-              {/* WARNING FIX: Replace <img> with <Image /> for optimization */}
               <img src="/logo.png" alt="Logo" className="w-28 h-28 object-contain" />
             </div>
-            <div className="flex gap-6 text-sm text-gray-400">
-              <button onClick={() => setShowTerms(true)} className="hover:text-white transition">Terms & Privacy</button>
-              <button onClick={() => setShowRefund(true)} className="hover:text-white transition">Refund</button>
+            <div className="flex flex-wrap gap-4 sm:gap-6 text-sm text-gray-400 justify-center">
+              <button onClick={() => setShowTerms(true)} className="hover:text-white transition">Privacy Policy</button>
+              <button onClick={() => setShowRefund(true)} className="hover:text-white transition">Refund Policy</button>
+              <button onClick={() => setShowShipping(true)} className="hover:text-white transition">Shipping & Delivery</button>
+              <button onClick={() => setShowTOS(true)} className="hover:text-white transition">Terms of Service</button>
             </div>
           </div>
           <div className="text-center text-sm text-gray-500">
@@ -804,7 +951,6 @@ function StartupVaultLanding() {
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-gradient-to-br from-zinc-900 to-black rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-zinc-800">
             <div className="sticky top-0 bg-zinc-900 border-b border-zinc-800 p-6 flex justify-between items-center">
-              {/* FIX APPLIED: Escaped apostrophe ' with &apos; */}
               <h3 className="text-2xl font-black">What&apos;s Inside The Startup Template Vault 🚀</h3>
               <button onClick={() => setShowModal(false)} className="w-10 h-10 bg-zinc-800 hover:bg-zinc-700 rounded-full flex items-center justify-center transition"><X className="w-6 h-6" /></button>
             </div>

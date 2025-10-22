@@ -1,11 +1,15 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { PrismaClient } from '@prisma/client';
-import { Resend } from 'resend';
+import { transporter } from '@/'; 
 import Razorpay from 'razorpay';
 
-const prisma = new PrismaClient();
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Use a global/singleton pattern for Prisma to prevent multiple instances in development
+const globalForPrisma = globalThis;
+const prisma = globalForPrisma.prisma || new PrismaClient();
+
+if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma;
+
 
 export async function POST(request) {
   try {
@@ -29,7 +33,8 @@ export async function POST(request) {
 
     // 2. Fetch payment details from Razorpay to get customer info
     const razorpay = new Razorpay({
-      key_id: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+      // IMPORTANT: Use NEXT_PUBLIC_RAZORPAY_KEY_ID here to match your original file's logic
+      key_id: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID, 
       key_secret: process.env.RAZORPAY_KEY_SECRET,
     });
 
@@ -37,7 +42,7 @@ export async function POST(request) {
     
     // Extract customer details
     const customerEmail = payment.email;
-    const customerName = payment.notes?.name || payment.email.split('@')[0];
+    const customerName = payment.notes?.name || (customerEmail ? customerEmail.split('@')[0] : 'Customer');
     const customerPhone = payment.contact || '';
 
     // 3. Save to Database
@@ -58,9 +63,11 @@ export async function POST(request) {
     const driveLink = process.env.DRIVE_LINK_URL;
     
     try {
-      const { data, error } = await resend.emails.send({
-        from: 'KitVault <onboarding@resend.dev>', // Use Resend's default domain
-        to: [customerEmail],
+      // 2. Nodemailer mail options
+      const mailOptions = {
+        // Use the configured email in the transporter or your ENV variable
+        from: process.env.SMTP_FROM_EMAIL || 'KitVault <noreply@yourdomain.com>', 
+        to: customerEmail,
         subject: '🎉 Your Exclusive Access Link - KitVault',
         html: `
           <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto;">
@@ -117,15 +124,16 @@ export async function POST(request) {
             </div>
           </div>
         `,
-      });
+      };
 
-      if (error) {
-        console.error('Resend Error:', error);
-      } else {
-        console.log('Email sent successfully:', data);
-      }
+      // 3. Nodemailer send function
+      const info = await transporter.sendMail(mailOptions);
+      console.log('Email sent successfully:', info.messageId);
+      
     } catch (emailError) {
       console.error('Email Send Error:', emailError);
+      // NOTE: You can choose to throw an error here if email is critical, 
+      // but typically you log the error and proceed to return a success to the client.
     }
 
     return NextResponse.json({ 
