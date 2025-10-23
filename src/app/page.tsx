@@ -263,63 +263,63 @@ function StartupVaultLanding() {
       imageSrc: "/Layer 3.png",
       rating: 5,
       timeAgo: "15 days ago",
-      testimonial: `Bro this saved me so much time i literally run my client work straight from kitvault now.`
+      testimonial: "Bro this saved me so much time i literally run my client work straight from kitvault now."
     },
     {
       name: "Aditya Nair",
       imageSrc: "/Layer 12.png",
-      rating: 5,
+      rating: 4,
       timeAgo: "3 days ago",
-      testimonial: `I lost one client just because I didn't have a proper invoice now i'm always ready thanks to kitvault.`
+      testimonial: "I lost one client just because I didn't have a proper invoice now i'm always ready thanks to kitvault."
     },
     {
       name: "Sneha Bansal",
       imageSrc: "/Layer 11.png",
-      rating: 5,
+      rating: 3,
       timeAgo: "9 days ago",
-      testimonial: `ye pura startup setup ready milta hai inside kitvault no stress no confusion bas plug and start`
+      testimonial: "ye pura startup setup ready milta hai inside kitvault no stress no confusion bas plug and start"
     },
     {
       name: "Arjun Chatterjee",
       imageSrc: "/Layer 10.png",
       rating: 5,
       timeAgo: "10 hours ago",
-      testimonial: `I'm a freelancer and I hate paperwork, kitvault made it so easy literally drag edit and send`
+      testimonial: "I'm a freelancer and I hate paperwork, kitvault made it so easy literally drag edit and send"
     },
     {
       name: "Nisha Mehta",
       imageSrc: "/Layer 5.png",
-      rating: 5,
+      rating: 4,
       timeAgo: "6 hours ago",
-      testimonial: `Used the hr and offer letter templates last week looked so professional even my team was impressed`
+      testimonial: "Used the hr and offer letter templates last week looked so professional even my team was impressed"
     },
     {
       name: "Abhinav Yadav",
       imageSrc: "/Layer 13.png",
-      rating: 5,
+      rating: 3,
       timeAgo: "10 days ago",
-      testimonial: `Pehle lagta tha system banana boring hai ab samajh aaya yehi growth ka shortcut hai`
+      testimonial: "Pehle lagta tha system banana boring hai ab samajh aaya yehi growth ka shortcut hai"
     },
     {
       name: "Akash Verma",
       imageSrc: "/Layer 6.png",
       rating: 5,
       timeAgo: "12 days ago",
-      testimonial: `I dont say this often but kitvault is a lifesaver. Seriously every founder should try this once.`
+      testimonial: "I dont say this often but kitvault is a lifesaver. Seriously every founder should try this once."
     },
     {
       name: "Meera Iyer",
       imageSrc: "/Layer 9.png",
-      rating: 5,
+      rating: 4,
       timeAgo: "12 hours ago",
-      testimonial: `I was searching for a proposal format at 2am ended up buying kitvault best decision ever`
+      testimonial: "I was searching for a proposal format at 2am ended up buying kitvault best decision ever"
     },
     {
       name: "Rohan Patel",
       imageSrc: "/Layer 8.png",
-      rating: 5,
+      rating: 4,
       timeAgo: "4 days ago",
-      testimonial: `Honestly didn't expect it to be this good. Templates are clean simple and super useful`
+      testimonial: "Honestly didn't expect it to be this good. Templates are clean simple and super useful"
     },
   ];
 
@@ -346,33 +346,31 @@ function StartupVaultLanding() {
 
     const gtagConfig = document.createElement('script');
     gtagConfig.innerHTML = `
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-WDN393LX4N');
-    `;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WDN393LX4N');
+  `;
     document.head.appendChild(gtagConfig);
 
     // Add Meta Pixel
     const fbPixelScript = document.createElement('script');
     fbPixelScript.innerHTML = `
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '1554324105921269');
-      fbq('track', 'PageView');
-    `;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window,document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1554324105921269'); 
+    fbq('track', 'PageView');
+  `;
     document.head.appendChild(fbPixelScript);
 
     const fbPixelNoscript = document.createElement('noscript');
-    fbPixelNoscript.innerHTML = `<img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1554324105921269&ev=PageView&noscript=1"
-    />`;
+    fbPixelNoscript.innerHTML = `<img height="1" width="1" src="https://www.facebook.com/tr?id=1554324105921269&ev=PageView&noscript=1"/>`;
     document.body.appendChild(fbPixelNoscript);
 
     return () => {
@@ -381,8 +379,8 @@ function StartupVaultLanding() {
       document.head.removeChild(fbPixelScript);
       document.body.removeChild(fbPixelNoscript);
     };
-  }, 
-  []);
+  },
+    []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -615,7 +613,7 @@ function StartupVaultLanding() {
             <div className="flex items-center gap-4">
               <img src="/logo.png" alt="Logo" className="w-20 h-20 sm:w-28 sm:h-28 object-contain" />
             </div>
-            <button 
+            <button
               onClick={handleDownloadClick}
               className="bg-yellow-500 text-black px-4 sm:px-8 py-2 sm:py-3 rounded-full font-bold hover:bg-yellow-400 transition text-xs sm:text-sm uppercase tracking-wider"
             >
@@ -635,7 +633,7 @@ function StartupVaultLanding() {
               <p className="text-lg sm:text-xl text-gray-400 mb-8">
                 Save weeks of work with plug-and-play templates for marketing, finance, HR, ops, sales, and legal.
               </p>
-              <button 
+              <button
                 onClick={handleDownloadClick}
                 className="bg-yellow-500 text-black px-8 sm:px-12 py-4 sm:py-5 rounded-full font-bold text-base sm:text-lg hover:bg-yellow-400 transition mb-6 uppercase tracking-wider w-full sm:w-auto"
               >
@@ -698,7 +696,7 @@ function StartupVaultLanding() {
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="relative">
-             <Image src="/startupgrowthbundle.jpg" alt="Startup Growth Bundle" width={200} height={200} className="w-full max-w-md mx-auto h-auto rounded-3xl" sizes="(max-width: 768px) 100vw, 50vw" />
+              <Image src="/startupgrowthbundle.jpg" alt="Startup Growth Bundle" width={200} height={200} className="w-full max-w-md mx-auto h-auto rounded-3xl" sizes="(max-width: 768px) 100vw, 50vw" />
             </div>
             <div>
               <h2 className="text-4xl md:text-5xl font-black mb-6">The Ultimate Startup Toolkit</h2>
@@ -718,7 +716,7 @@ function StartupVaultLanding() {
               </ul>
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <button onClick={() => setShowModal(true)} className="bg-zinc-900 text-white px-8 py-4 rounded-full font-bold hover:bg-zinc-800 transition border border-zinc-800 w-full sm:w-auto">View More Details</button>
-                <button 
+                <button
                   onClick={handleDownloadClick}
                   className="bg-yellow-500 text-black px-8 py-4 rounded-full font-bold hover:bg-yellow-400 transition w-full sm:w-auto"
                 >
@@ -851,7 +849,7 @@ function StartupVaultLanding() {
               </div>
 
               <p className="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-medium text-gray-200 leading-relaxed max-w-2xl mx-auto mb-6 sm:mb-8">
-                &quot;{currentTestimonial.testimonial}&quot;
+                {currentTestimonial.testimonial}
               </p>
 
               <div className="flex justify-center gap-2 mt-4">
@@ -926,8 +924,8 @@ function StartupVaultLanding() {
           <div className="bg-gradient-to-br from-zinc-900 to-black rounded-3xl max-w-md w-full border border-yellow-500">
             <div className="sticky top-0 bg-zinc-900 border-b border-zinc-800 p-6 flex justify-between items-center rounded-t-3xl">
               <h3 className="text-2xl font-black">Complete Your Purchase</h3>
-              <button 
-                onClick={() => setShowPaymentForm(false)} 
+              <button
+                onClick={() => setShowPaymentForm(false)}
                 className="w-10 h-10 bg-zinc-800 hover:bg-zinc-700 rounded-full flex items-center justify-center transition"
               >
                 <X className="w-6 h-6" />
