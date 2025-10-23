@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect, useCallback } from 'react';
 import { CheckCircle, X, Clock } from 'lucide-react';
+import Image from 'next/image';
 
 // Load Razorpay Script
 const loadRazorpayScript = (): Promise<boolean> => {
@@ -337,6 +338,53 @@ function StartupVaultLanding() {
   const currentTestimonial = testimonials[currentIndex];
 
   useEffect(() => {
+    // Add Google Analytics
+    const gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-WDN393LX4N';
+    document.head.appendChild(gtagScript);
+
+    const gtagConfig = document.createElement('script');
+    gtagConfig.innerHTML = `
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WDN393LX4N');
+    `;
+    document.head.appendChild(gtagConfig);
+
+    // Add Meta Pixel
+    const fbPixelScript = document.createElement('script');
+    fbPixelScript.innerHTML = `
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1554324105921269');
+      fbq('track', 'PageView');
+    `;
+    document.head.appendChild(fbPixelScript);
+
+    const fbPixelNoscript = document.createElement('noscript');
+    fbPixelNoscript.innerHTML = `<img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1554324105921269&ev=PageView&noscript=1"
+    />`;
+    document.body.appendChild(fbPixelNoscript);
+
+    return () => {
+      document.head.removeChild(gtagScript);
+      document.head.removeChild(gtagConfig);
+      document.head.removeChild(fbPixelScript);
+      document.body.removeChild(fbPixelNoscript);
+    };
+  }, 
+  []);
+
+  useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft(prev => {
         if (prev.seconds > 0) {
@@ -650,7 +698,7 @@ function StartupVaultLanding() {
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="relative">
-              <img src="/startupgrowthbundle.jpg" alt="Startup Growth Bundle" className="w-full h-auto rounded-3xl" />
+             <Image src="/startupgrowthbundle.jpg" alt="Startup Growth Bundle" width={200} height={200} className="w-full max-w-md mx-auto h-auto rounded-3xl" sizes="(max-width: 768px) 100vw, 50vw" />
             </div>
             <div>
               <h2 className="text-4xl md:text-5xl font-black mb-6">The Ultimate Startup Toolkit</h2>
@@ -868,6 +916,7 @@ function StartupVaultLanding() {
           </div>
           <div className="text-center text-sm text-gray-500">
             <p className="mb-2">Not financial or legal advice. Consult a professional where needed.</p>
+            <p className="mb-2">Powered by Bluescript Technologies.</p>
           </div>
         </div>
       </footer>
