@@ -338,24 +338,40 @@ function StartupVaultLanding() {
   const currentTestimonial = testimonials[currentIndex];
 
   useEffect(() => {
-    // Add Google Analytics
-    const gtagScript = document.createElement('script');
-    gtagScript.async = true;
-    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-WDN393LX4N';
-    document.head.appendChild(gtagScript);
+  // Add Google Tag Manager
+  const gtmScript = document.createElement('script');
+  gtmScript.innerHTML = `
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-W45CFVBP');
+  `;
+  document.head.appendChild(gtmScript);
 
-    const gtagConfig = document.createElement('script');
-    gtagConfig.innerHTML = `
+  // Add Google Tag Manager (noscript)
+  const gtmNoscript = document.createElement('noscript');
+  gtmNoscript.innerHTML = `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W45CFVBP" height="0" width="0" style="display:none;visibility:hidden"></iframe>`;
+  document.body.insertBefore(gtmNoscript, document.body.firstChild);
+
+  // Add Google Analytics
+  const gtagScript = document.createElement('script');
+  gtagScript.async = true;
+  gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-WDN393LX4N';
+  document.head.appendChild(gtagScript);
+
+  const gtagConfig = document.createElement('script');
+  gtagConfig.innerHTML = `
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-WDN393LX4N');
   `;
-    document.head.appendChild(gtagConfig);
+  document.head.appendChild(gtagConfig);
 
-    // Add Meta Pixel
-    const fbPixelScript = document.createElement('script');
-    fbPixelScript.innerHTML = `
+  // Add Meta Pixel
+  const fbPixelScript = document.createElement('script');
+  fbPixelScript.innerHTML = `
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -367,20 +383,22 @@ function StartupVaultLanding() {
     fbq('init', '1554324105921269'); 
     fbq('track', 'PageView');
   `;
-    document.head.appendChild(fbPixelScript);
+  document.head.appendChild(fbPixelScript);
 
-    const fbPixelNoscript = document.createElement('noscript');
-    fbPixelNoscript.innerHTML = `<img height="1" width="1" src="https://www.facebook.com/tr?id=1554324105921269&ev=PageView&noscript=1"/>`;
-    document.body.appendChild(fbPixelNoscript);
+  const fbPixelNoscript = document.createElement('noscript');
+  fbPixelNoscript.innerHTML = `<img height="1" width="1" src="https://www.facebook.com/tr?id=1554324105921269&ev=PageView&noscript=1"/>`;
+  document.body.appendChild(fbPixelNoscript);
 
-    return () => {
-      document.head.removeChild(gtagScript);
-      document.head.removeChild(gtagConfig);
-      document.head.removeChild(fbPixelScript);
-      document.body.removeChild(fbPixelNoscript);
-    };
-  },
-    []);
+  return () => {
+    document.head.removeChild(gtmScript);
+    document.head.removeChild(gtagScript);
+    document.head.removeChild(gtagConfig);
+    document.head.removeChild(fbPixelScript);
+    document.body.removeChild(fbPixelNoscript);
+    document.body.removeChild(gtmNoscript);
+  };
+}, 
+[]);
 
   useEffect(() => {
     const timer = setInterval(() => {
