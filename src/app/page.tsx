@@ -349,7 +349,7 @@ function StartupVaultLanding() {
   `;
   document.head.appendChild(gtmScript);
 
-  // Add Google Tag Manager (noscript)
+  // Add Google Tag Manager 
   const gtmNoscript = document.createElement('noscript');
   gtmNoscript.innerHTML = `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W45CFVBP" height="0" width="0" style="display:none;visibility:hidden"></iframe>`;
   document.body.insertBefore(gtmNoscript, document.body.firstChild);
@@ -382,6 +382,8 @@ function StartupVaultLanding() {
     'https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', '1554324105921269'); 
     fbq('track', 'PageView');
+    fbq('track', 'Purchase', {value: 0.00, currency: 'USD'});
+    fbq('track', 'AddPaymentInfo');
   `;
   document.head.appendChild(fbPixelScript);
 
