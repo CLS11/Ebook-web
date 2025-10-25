@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { CheckCircle } from 'lucide-react';
 import { useEffect } from 'react';
+import Link from 'next/link';
 
 function ThankYouContent() {
   const searchParams = useSearchParams();
@@ -74,7 +75,7 @@ function ThankYouContent() {
 
           <div className="bg-yellow-500/10 border-2 border-yellow-500 rounded-xl p-6 mb-8">
             <p className="text-sm text-gray-300 mb-4">
-              We've sent a confirmation email with your access link to your registered email address.
+              We&apos;ve sent a confirmation email with your access link to your registered email address.
             </p>
             <p className="text-sm text-gray-300 mb-6">
               You can also access your templates directly:
@@ -90,18 +91,18 @@ function ThankYouContent() {
           </div>
 
           <p className="text-sm text-gray-400 mb-4">
-            If you don't receive the email within 15 minutes, please check your spam folder or contact us at{' '}
+            If you don&apos;t receive the email within 15 minutes, please check your spam folder or contact us at{' '}
             <a href="mailto:docucore7@gmail.com" className="text-yellow-500 hover:underline">
               docucore7@gmail.com
             </a>
           </p>
 
-          <a
+          <Link
             href="/"
             className="inline-block text-yellow-500 hover:text-yellow-400 font-semibold mt-4"
           >
             ← Back to Home
-          </a>
+          </Link>
         </div>
       </div>
     </div>

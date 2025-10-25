@@ -2,32 +2,14 @@
 import React, { useState, useEffect, useCallback, Suspense } from 'react';
 import { CheckCircle, X, Clock } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 
-// Type definitions for Razorpay (fbq and dataLayer are already typed by Next.js)
-interface RazorpayOptions {
-  key: string;
-  amount: number;
-  currency: string;
-  name: string;
-  description: string;
-  order_id: string;
-  prefill: {
-    name: string;
-    email: string;
-    contact: string;
-  };
-  theme: {
-    color: string;
-  };
-  handler: (response: any) => void;
-  modal: {
-    ondismiss: () => void;
-  };
-}
-
-interface RazorpayInstance {
-  open: () => void;
+// Type definitions for Razorpay Response
+interface RazorpayResponse {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
 }
 
 // Load Razorpay Script
@@ -111,7 +93,7 @@ function ThankYouPage({ orderId, amount, eventId }: { orderId: string; amount: n
 
           <div className="bg-yellow-500/10 border-2 border-yellow-500 rounded-xl p-6 mb-8">
             <p className="text-sm text-gray-300 mb-4">
-              We've sent a confirmation email with your access link to your registered email address.
+              We&apos;ve sent a confirmation email with your access link to your registered email address.
             </p>
             <p className="text-sm text-gray-300 mb-6">
               You can also access your templates directly:
@@ -127,18 +109,18 @@ function ThankYouPage({ orderId, amount, eventId }: { orderId: string; amount: n
           </div>
 
           <p className="text-sm text-gray-400 mb-4">
-            If you don't receive the email within 15 minutes, please check your spam folder or contact us at{' '}
+            If you don&apos;t receive the email within 15 minutes, please check your spam folder or contact us at{' '}
             <a href="mailto:docucore7@gmail.com" className="text-yellow-500 hover:underline">
               docucore7@gmail.com
             </a>
           </p>
 
-          <a
+          <Link
             href="/"
             className="inline-block text-yellow-500 hover:text-yellow-400 font-semibold mt-4"
           >
             ← Back to Home
-          </a>
+          </Link>
         </div>
       </div>
     </div>
@@ -378,68 +360,6 @@ function StartupVaultLanding() {
     return <ThankYouPage orderId={orderId} amount={parseInt(amount)} eventId={eventId} />;
   }
 
-  // Tracking scripts
-  useEffect(() => {
-    // Google Tag Manager
-    const gtmScript = document.createElement('script');
-    gtmScript.innerHTML = `
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-W45CFVBP');
-    `;
-    document.head.appendChild(gtmScript);
-
-    const gtmNoscript = document.createElement('noscript');
-    gtmNoscript.innerHTML = `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W45CFVBP" height="0" width="0" style="display:none;visibility:hidden"></iframe>`;
-    document.body.insertBefore(gtmNoscript, document.body.firstChild);
-
-    // Google Analytics
-    const gtagScript = document.createElement('script');
-    gtagScript.async = true;
-    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-WDN393LX4N';
-    document.head.appendChild(gtagScript);
-
-    const gtagConfig = document.createElement('script');
-    gtagConfig.innerHTML = `
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-WDN393LX4N');
-    `;
-    document.head.appendChild(gtagConfig);
-
-    // Meta Pixel
-    const fbPixelScript = document.createElement('script');
-    fbPixelScript.innerHTML = `
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window,document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '1554324105921269'); 
-      fbq('track', 'PageView');
-    `;
-    document.head.appendChild(fbPixelScript);
-
-    const fbPixelNoscript = document.createElement('noscript');
-    fbPixelNoscript.innerHTML = `<img height="1" width="1" src="https://www.facebook.com/tr?id=1554324105921269&ev=PageView&noscript=1"/>`;
-    document.body.appendChild(fbPixelNoscript);
-
-    return () => {
-      document.head.removeChild(gtmScript);
-      document.head.removeChild(gtagScript);
-      document.head.removeChild(gtagConfig);
-      document.head.removeChild(fbPixelScript);
-      document.body.removeChild(fbPixelNoscript);
-      document.body.removeChild(gtmNoscript);
-    };
-  }, []);
-
   // Countdown timer
   useEffect(() => {
     const timer = setInterval(() => {
@@ -548,9 +468,6 @@ function StartupVaultLanding() {
         });
       }
 
-      // Get current domain for Razorpay
-      const currentDomain = window.location.hostname;
-
       const options = {
         key: orderData.keyId,
         amount: orderData.amount,
@@ -558,10 +475,6 @@ function StartupVaultLanding() {
         name: 'KitVault',
         description: 'Startup Template Vault Access',
         order_id: orderData.orderId,
-        // Add callback URL to match your domain
-        callback_url: `${window.location.origin}/api/payment-callback`,
-        // Add redirect flag
-        redirect: false,
         prefill: {
           name: formData.name,
           email: formData.email,
@@ -570,7 +483,7 @@ function StartupVaultLanding() {
         theme: {
           color: '#fbbf24',
         },
-        handler: async function (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) {
+        handler: async function (response: RazorpayResponse) {
           try {
             const verifyResponse = await fetch('/api/verify-payment', {
               method: 'POST',
@@ -720,7 +633,7 @@ function StartupVaultLanding() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 sm:h-20">
             <div className="flex items-center gap-4">
-              <img src="/logo.png" alt="Logo" className="w-20 h-20 sm:w-28 sm:h-28 object-contain" />
+              <Image src="/logo.png" alt="KitVault Logo" width={112} height={112} className="w-20 h-20 sm:w-28 sm:h-28 object-contain" />
             </div>
             <button
               onClick={handleDownloadClick}
@@ -928,13 +841,13 @@ function StartupVaultLanding() {
             <div className="flex justify-center items-center mb-6">
               <div className="flex -space-x-4">
                 <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 border-2 sm:border-4 border-black flex items-center justify-center overflow-hidden">
-                  <img src="/Layer 13.png" alt="Trusted founder 1" className="object-cover w-full h-full" />
+                  <Image src="/Layer 13.png" alt="Trusted founder 1" width={64} height={64} className="object-cover w-full h-full" />
                 </div>
                 <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-yellow-500 to-yellow-700 border-2 sm:border-4 border-black flex items-center justify-center overflow-hidden">
-                  <img src="/Layer 8.png" alt="Trusted founder 2" className="object-cover w-full h-full" />
+                  <Image src="/Layer 8.png" alt="Trusted founder 2" width={64} height={64} className="object-cover w-full h-full" />
                 </div>
                 <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-yellow-600 to-yellow-800 border-2 sm:border-4 border-black flex items-center justify-center overflow-hidden">
-                  <img src="/Layer 12.png" alt="Trusted founder 3" className="object-cover w-full h-full" />
+                  <Image src="/Layer 12.png" alt="Trusted founder 3" width={64} height={64} className="object-cover w-full h-full" />
                 </div>
               </div>
             </div>
@@ -946,7 +859,7 @@ function StartupVaultLanding() {
             <div className="bg-gradient-to-br from-zinc-900 to-black rounded-2xl sm:rounded-3xl shadow-xl p-6 sm:p-8 md:p-12 text-center border border-zinc-800 mx-4 sm:mx-0">
               <div className="flex flex-col items-center gap-4 mb-6">
                 <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-3 sm:border-4 border-yellow-500 flex-shrink-0">
-                  <img src={currentTestimonial.imageSrc} alt={`Profile picture of ${currentTestimonial.name}`} className="object-cover w-full h-full" />
+                  <Image src={currentTestimonial.imageSrc} alt={`Profile picture of ${currentTestimonial.name}`} width={96} height={96} className="object-cover w-full h-full" />
                 </div>
                 <div className="text-center flex-grow">
                   <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-white mb-1 leading-tight">{currentTestimonial.name}</h3>
@@ -1018,7 +931,7 @@ function StartupVaultLanding() {
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-8">
             <div className="flex items-center gap-4">
-              <img src="/logo.png" alt="Logo" className="w-28 h-28 object-contain" />
+              <Image src="/logo.png" alt="KitVault Logo" width={112} height={112} className="w-28 h-28 object-contain" />
             </div>
             <div className="flex flex-wrap gap-4 sm:gap-6 text-sm text-gray-400 justify-center">
               <button onClick={() => setShowTerms(true)} className="hover:text-white transition">Privacy Policy</button>
@@ -1120,15 +1033,15 @@ function StartupVaultLanding() {
             </div>
             <div className="p-8 space-y-8">
               <div>
-                <h4 className="text-xl font-bold mb-4 text-yellow-500">Finance &amp; Accounts</h4>
+                <h4 className="text-xl font-bold mb-4 text-yellow-500">Finance & Accounts</h4>
                 <ul className="space-y-2 text-gray-400">
-                  <li>• GST-ready invoice, quote &amp; purchase order templates</li>
-                  <li>• Profit &amp; loss, cash-flow, and runway tracker</li>
+                  <li>• GST-ready invoice, quote & purchase order templates</li>
+                  <li>• Profit & loss, cash-flow, and runway tracker</li>
                   <li>• Expense policy and reimbursement forms</li>
                 </ul>
               </div>
               <div>
-                <h4 className="text-xl font-bold mb-4 text-yellow-500">Marketing &amp; Growth</h4>
+                <h4 className="text-xl font-bold mb-4 text-yellow-500">Marketing & Growth</h4>
                 <ul className="space-y-2 text-gray-400">
                   <li>• 90-day content calendar and reel script frameworks</li>
                   <li>• Ad briefs, media plans, and campaign report templates</li>
@@ -1136,15 +1049,15 @@ function StartupVaultLanding() {
                 </ul>
               </div>
               <div>
-                <h4 className="text-xl font-bold mb-4 text-yellow-500">HR &amp; People Ops</h4>
+                <h4 className="text-xl font-bold mb-4 text-yellow-500">HR & People Ops</h4>
                 <ul className="space-y-2 text-gray-400">
                   <li>• Offer letter, appointment letter, and NDA templates</li>
                   <li>• Leave policy, attendance tracker, and payroll sheet</li>
-                  <li>• Performance review, KPI &amp; KRA tracking sheets</li>
+                  <li>• Performance review, KPI & KRA tracking sheets</li>
                 </ul>
               </div>
               <div>
-                <h4 className="text-xl font-bold mb-4 text-yellow-500">Sales &amp; CRM</h4>
+                <h4 className="text-xl font-bold mb-4 text-yellow-500">Sales & CRM</h4>
                 <ul className="space-y-2 text-gray-400">
                   <li>• Discovery call script and client proposal deck</li>
                   <li>• Pipeline tracker and follow-up cadence sheets</li>
@@ -1152,15 +1065,15 @@ function StartupVaultLanding() {
                 </ul>
               </div>
               <div>
-                <h4 className="text-xl font-bold mb-4 text-yellow-500">Operations &amp; Project Management</h4>
+                <h4 className="text-xl font-bold mb-4 text-yellow-500">Operations & Project Management</h4>
                 <ul className="space-y-2 text-gray-400">
                   <li>• SOP templates, task matrices, and RACI chart</li>
                   <li>• Sprint board, QA checklist, and handover doc</li>
-                  <li>• Vendor onboarding &amp; assessment forms</li>
+                  <li>• Vendor onboarding & assessment forms</li>
                 </ul>
               </div>
               <div>
-                <h4 className="text-xl font-bold mb-4 text-yellow-500">Legal &amp; Compliance (Lightweight)</h4>
+                <h4 className="text-xl font-bold mb-4 text-yellow-500">Legal & Compliance (Lightweight)</h4>
                 <ul className="space-y-2 text-gray-400">
                   <li>• NDA, NCA, and basic service agreement</li>
                   <li>• Privacy policy starter and website terms baseline</li>
@@ -1168,7 +1081,7 @@ function StartupVaultLanding() {
                 </ul>
               </div>
               <div>
-                <h4 className="text-xl font-bold mb-4 text-yellow-500">Product &amp; Research</h4>
+                <h4 className="text-xl font-bold mb-4 text-yellow-500">Product & Research</h4>
                 <ul className="space-y-2 text-gray-400">
                   <li>• PRD, roadmap, and feature brief templates</li>
                   <li>• UX research plan and interview note sheets</li>
