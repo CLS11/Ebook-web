@@ -1,3 +1,4 @@
+// src/types/razorpay.d.ts
 interface RazorpayOptions {
   key: string;
   amount: number;
@@ -30,9 +31,22 @@ interface RazorpayInstance {
   close(): void;
 }
 
+// Facebook Pixel types
+interface FacebookPixelEvent {
+  (action: 'track', eventName: string, params?: Record<string, any>, options?: { eventID: string }): void;
+  (action: 'init', pixelId: string): void;
+}
+
+// Google Tag Manager types
+interface GTMDataLayer {
+  push(data: Record<string, any>): void;
+}
+
 declare global {
   interface Window {
     Razorpay: new (options: RazorpayOptions) => RazorpayInstance;
+    fbq: FacebookPixelEvent;
+    dataLayer: GTMDataLayer;
   }
 }
 
