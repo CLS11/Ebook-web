@@ -355,11 +355,6 @@ function StartupVaultLanding() {
 
   const currentTestimonial = testimonials[currentIndex];
 
-  // Show Thank You page if order params exist
-  if (orderId && amount && eventId) {
-    return <ThankYouPage orderId={orderId} amount={parseInt(amount)} eventId={eventId} />;
-  }
-
   // Countdown timer
   useEffect(() => {
     const timer = setInterval(() => {
@@ -384,6 +379,11 @@ function StartupVaultLanding() {
     }, 5000);
     return () => clearInterval(autoSwipe);
   }, [goToNext]);
+
+  // Show Thank You page if order params exist
+  if (orderId && amount && eventId) {
+    return <ThankYouPage orderId={orderId} amount={parseInt(amount)} eventId={eventId} />;
+  }
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
