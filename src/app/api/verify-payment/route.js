@@ -1,3 +1,4 @@
+// src/app/api/verify-payment/route.js
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { prisma, transporter } from '@/lib/services';
@@ -5,7 +6,7 @@ import Razorpay from 'razorpay';
 
 export async function POST(request) {
   try {
-    const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = await request.json();
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature, eventId } = await request.json();
 
     // 1. Verify Signature
     const textToVerify = razorpay_order_id + "|" + razorpay_payment_id;
@@ -23,7 +24,7 @@ export async function POST(request) {
       }, { status: 400 });
     }
 
-    // 2. Fetch payment details from Razorpay
+    // 2. Fetch payment details from Razorpay to verify status
     const razorpay = new Razorpay({
       key_id: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID, 
       key_secret: process.env.RAZORPAY_KEY_SECRET,
@@ -31,27 +32,33 @@ export async function POST(request) {
 
     const payment = await razorpay.payments.fetch(razorpay_payment_id);
     
-    // Extract customer details
-    const customerEmail = payment.email;
-    const customerName = payment.notes?.name || (customerEmail ? customerEmail.split('@')[0] : 'Customer');
-    const customerPhone = payment.contact || '';
+    // Verify payment is captured/authorized
+    if (payment.status !== 'captured' && payment.status !== 'authorized') {
+      return NextResponse.json({ 
+        verified: false, 
+        message: 'Payment not completed.' 
+      }, { status: 400 });
+    }
 
-    // 3. Save to Database
-    const newOrder = await prisma.order.create({
-      data: {
-        name: customerName,
-        email: customerEmail,
-        phone: customerPhone,
-        amount: payment.amount,
-        payment_status: 'COMPLETED',
+    // Extract customer details
+    const customerEmail = payment.email || payment.notes?.email || '';
+    const customerName = payment.notes?.name || (customerEmail ? customerEmail.split('@')[0] : 'Customer');
+    const customerPhone = payment.contact || payment.notes?.phone || '';
+
+    // 3. Update order in database
+    const updatedOrder = await prisma.order.update({
+      where: {
         razorpay_order_id: razorpay_order_id,
+      },
+      data: {
+        payment_status: 'COMPLETED',
         razorpay_payment_id: razorpay_payment_id,
         razorpay_signature: razorpay_signature,
       },
     });
 
     // 4. Send Email
-    const driveLink = process.env.DRIVE_LINK_URL;
+    const driveLink = process.env.DRIVE_LINK_URL || 'https://drive.google.com/drive/folders/1N4VSPGGz9cifzJUdr8EyVdkUDl_0Y-Xu?usp=sharing';
     
     try {
       const mailOptions = {
@@ -107,7 +114,7 @@ export async function POST(request) {
               <hr style="border: none; border-top: 1px solid #ddd; margin: 30px 0;" />
               
               <p style="font-size: 0.75em; color: #999; margin-top: 20px;">
-                Order ID: ${newOrder.id}<br />
+                Order ID: ${updatedOrder.id}<br />
                 Payment ID: ${razorpay_payment_id}
               </p>
             </div>
@@ -120,11 +127,15 @@ export async function POST(request) {
       
     } catch (emailError) {
       console.error('Email Send Error:', emailError);
+      // Don't fail the verification even if email fails
     }
 
     return NextResponse.json({ 
       verified: true, 
-      message: 'Payment successful! Check your email for access link.' 
+      message: 'Payment successful! Check your email for access link.',
+      orderId: razorpay_order_id,
+      amount: updatedOrder.amount,
+      eventId: eventId || ''
     });
 
   } catch (error) {

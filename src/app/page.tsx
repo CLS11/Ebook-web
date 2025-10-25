@@ -1,7 +1,34 @@
 "use client";
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, Suspense } from 'react';
 import { CheckCircle, X, Clock } from 'lucide-react';
 import Image from 'next/image';
+import { useSearchParams } from 'next/navigation';
+
+// Type definitions for Razorpay (fbq and dataLayer are already typed by Next.js)
+interface RazorpayOptions {
+  key: string;
+  amount: number;
+  currency: string;
+  name: string;
+  description: string;
+  order_id: string;
+  prefill: {
+    name: string;
+    email: string;
+    contact: string;
+  };
+  theme: {
+    color: string;
+  };
+  handler: (response: any) => void;
+  modal: {
+    ondismiss: () => void;
+  };
+}
+
+interface RazorpayInstance {
+  open: () => void;
+}
 
 // Load Razorpay Script
 const loadRazorpayScript = (): Promise<boolean> => {
@@ -14,6 +41,111 @@ const loadRazorpayScript = (): Promise<boolean> => {
   });
 };
 
+// Generate unique event ID for Facebook Pixel deduplication
+const generateEventId = () => {
+  return `evt_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+};
+
+// Thank You Page Component
+function ThankYouPage({ orderId, amount, eventId }: { orderId: string; amount: number; eventId: string }) {
+  const driveLink = process.env.NEXT_PUBLIC_DRIVE_LINK_URL || "https://drive.google.com/drive/folders/1N4VSPGGz9cifzJUdr8EyVdkUDl_0Y-Xu?usp=sharing";
+
+  useEffect(() => {
+    // Fire Meta Pixel Purchase event only once
+    if (typeof window !== 'undefined' && window.fbq) {
+      window.fbq('track', 'Purchase', {
+        value: amount / 100,
+        currency: 'INR',
+        content_ids: ['startup_vault'],
+        content_type: 'product'
+      }, { eventID: eventId });
+      
+      console.log('Purchase event fired:', { orderId, amount, eventId });
+    }
+
+    // Fire GTM Purchase event
+    if (typeof window !== 'undefined' && window.dataLayer) {
+      window.dataLayer.push({
+        event: 'purchase',
+        ecommerce: {
+          transaction_id: orderId,
+          value: amount / 100,
+          currency: 'INR',
+          items: [{
+            item_id: 'startup_vault',
+            item_name: 'Startup Template Vault',
+            price: amount / 100,
+            quantity: 1
+          }]
+        }
+      });
+    }
+  }, [orderId, amount, eventId]);
+
+  return (
+    <div className="min-h-screen bg-black text-white flex items-center justify-center p-4">
+      <div className="max-w-2xl w-full">
+        <div className="bg-gradient-to-br from-zinc-900 to-black rounded-3xl border-2 border-yellow-500 p-8 sm:p-12 text-center">
+          <div className="w-20 h-20 mx-auto mb-6 bg-yellow-500 rounded-full flex items-center justify-center">
+            <CheckCircle className="w-12 h-12 text-black" />
+          </div>
+          
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black mb-4">
+            Payment Successful! 🎉
+          </h1>
+          
+          <p className="text-lg sm:text-xl text-gray-300 mb-8">
+            Thank you for your purchase! Your order has been confirmed.
+          </p>
+
+          <div className="bg-zinc-800/50 rounded-xl p-6 mb-8">
+            <div className="flex justify-between items-center mb-2">
+              <span className="text-gray-400">Order ID:</span>
+              <span className="font-mono text-yellow-500">{orderId}</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-gray-400">Amount Paid:</span>
+              <span className="text-2xl font-bold text-yellow-500">₹{amount / 100}</span>
+            </div>
+          </div>
+
+          <div className="bg-yellow-500/10 border-2 border-yellow-500 rounded-xl p-6 mb-8">
+            <p className="text-sm text-gray-300 mb-4">
+              We've sent a confirmation email with your access link to your registered email address.
+            </p>
+            <p className="text-sm text-gray-300 mb-6">
+              You can also access your templates directly:
+            </p>
+            <a
+              href={driveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block bg-yellow-500 text-black px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-400 transition"
+            >
+              Access Your Templates →
+            </a>
+          </div>
+
+          <p className="text-sm text-gray-400 mb-4">
+            If you don't receive the email within 15 minutes, please check your spam folder or contact us at{' '}
+            <a href="mailto:docucore7@gmail.com" className="text-yellow-500 hover:underline">
+              docucore7@gmail.com
+            </a>
+          </p>
+
+          <a
+            href="/"
+            className="inline-block text-yellow-500 hover:text-yellow-400 font-semibold mt-4"
+          >
+            ← Back to Home
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Policy Sections
 function TermsPrivacySection() {
   return (
     <section className="py-20 px-4 sm:px-6 lg:px-8 bg-black" id="terms-privacy">
@@ -65,57 +197,18 @@ function RefundPolicySection() {
         <p className="text-sm sm:text-base text-gray-300 mb-6 sm:mb-8">
           Thank you for choosing KitVault, powered by Blueskript Technologies. We appreciate your trust in our digital products and are committed to ensuring a smooth and transparent purchase experience.
         </p>
-        <p className="text-sm sm:text-base text-gray-300 mb-6 sm:mb-8">
-          Please read this Refund Policy carefully before making a purchase. By completing a transaction on our website, you agree to the terms outlined below.
-        </p>
 
         <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">1. Digital Product Policy</h2>
-        <p className="text-sm text-gray-400 mb-4">All KitVault products—including templates, guides, toolkits, and digital downloads—are non-tangible and instantly accessible upon purchase. Once a digital file or bundle has been delivered, accessed, or downloaded, all sales are considered final and non-refundable.</p>
-        <p className="text-sm text-gray-400 mb-4">This policy helps us protect the intellectual property of our creators and maintain fair access for all customers.</p>
+        <p className="text-sm text-gray-400 mb-4">All KitVault products are non-tangible and instantly accessible upon purchase. Once delivered, accessed, or downloaded, all sales are final and non-refundable.</p>
 
         <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">2. No Returns or Exchanges</h2>
-        <p className="text-sm text-gray-400 mb-4">Because our products are digital in nature:</p>
-        <ul className="list-disc list-inside space-y-1 text-sm text-gray-400 ml-4 mb-4">
-          <li>We do not accept returns, cancellations, or exchanges once payment is confirmed.</li>
-          <li>Please review all product descriptions, previews, and inclusions carefully before completing your purchase.</li>
-        </ul>
+        <p className="text-sm text-gray-400 mb-4">We do not accept returns, cancellations, or exchanges once payment is confirmed.</p>
 
         <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">3. Eligible Refunds (Exceptional Cases Only)</h2>
-        <p className="text-sm text-gray-400 mb-2">Refunds may be considered only under the following circumstances:</p>
-        <ol className="list-decimal list-inside space-y-1 text-sm text-gray-400 ml-4 mb-4">
-          <li><strong>Duplicate Purchase:</strong> If you accidentally purchased the same item twice using the same email or payment account.</li>
-          <li><strong>Technical Issue:</strong> If you were unable to download your product due to a verified technical error on our side (e.g., broken link, corrupted file).</li>
-        </ol>
-        <p className="text-sm text-gray-400 mb-4">If approved, refunds will be processed to your original payment method within 5–7 business days.</p>
-        <p className="text-sm text-gray-400 mb-2">To request a review, you must contact us within 7 days of the transaction and include:</p>
-        <ul className="list-disc list-inside space-y-1 text-sm text-gray-400 ml-4 mb-4">
-          <li>Your order ID</li>
-          <li>Registered email address</li>
-          <li>A brief explanation of the issue</li>
-          <li>Proof of duplicate payment (if applicable)</li>
-        </ul>
+        <p className="text-sm text-gray-400 mb-2">Refunds may be considered only for duplicate purchases or verified technical issues on our end.</p>
 
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">4. Non-Refundable Circumstances</h2>
-        <p className="text-sm text-gray-400 mb-2">Refunds will not be provided in the following cases:</p>
-        <ul className="list-disc list-inside space-y-1 text-sm text-gray-400 ml-4 mb-4">
-          <li>You changed your mind after purchase.</li>
-          <li>You expected functionality or content not mentioned in the product description.</li>
-          <li>You downloaded or accessed the files successfully.</li>
-          <li>You purchased from the wrong account or device.</li>
-          <li>Misunderstanding of how the product works or is intended to be used.</li>
-        </ul>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">5. Technical Support</h2>
-        <p className="text-sm text-gray-400 mb-4">If you face any difficulty accessing or using your files, our support team will assist you promptly. We aim to ensure that every product you purchase functions correctly and meets its description.</p>
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">4. Contact Us</h2>
         <p className="text-sm text-gray-400 mb-4">📧 Support Email: <strong>docucore7@gmail.com</strong></p>
-        <p className="text-sm text-gray-400 mb-4">Our team typically responds within 24–48 business hours.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">6. Policy Updates</h2>
-        <p className="text-sm text-gray-400 mb-4">Blueskript Technologies reserves the right to update or modify this refund policy at any time. Any changes will take effect immediately upon posting on the KitVault website. We encourage users to review this page periodically to stay informed.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">7. Agreement</h2>
-        <p className="text-sm text-gray-400 mb-4">By purchasing, accessing, or downloading any KitVault product, you acknowledge that you have read, understood, and agreed to this Refund Policy.</p>
-        <p className="text-sm text-gray-300 font-semibold mt-6">Thank you for trusting KitVault as your digital business partner. We&apos;re committed to providing high-quality digital resources that help you save time, grow faster, and create with confidence.</p>
       </div>
     </section>
   );
@@ -128,50 +221,14 @@ function ShippingDeliverySection() {
         <h1 className="text-3xl sm:text-4xl font-black text-yellow-500 mb-2">Shipping & Delivery Policy</h1>
         <p className="text-xs sm:text-sm text-gray-400 mb-8 sm:mb-10">Effective Date: 1st July 2025</p>
 
-        <p className="text-sm sm:text-base text-gray-300 mb-6 sm:mb-8">
-          Welcome to KitVault, powered by Blueskript Technologies. We specialize in providing high-quality digital products, templates, and educational kits designed for entrepreneurs, creators, and businesses.
-        </p>
-
         <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">1. Digital Product Delivery</h2>
-        <ul className="list-disc list-inside space-y-2 text-sm text-gray-400 ml-4 mb-4">
-          <li>All products offered by KitVault are digitally delivered via email or secure download link.</li>
-          <li>Upon successful payment, you will receive instant access to your purchased files through the email address or account you used during checkout.</li>
-          <li>You will not receive any physical product or printed material.</li>
-        </ul>
-        <p className="text-sm text-gray-400 mb-4">If you do not receive your download link within 15 minutes of payment, please check your spam or promotions folder. If it&apos;s still missing, contact our support team and we&apos;ll resend your access immediately.</p>
+        <p className="text-sm text-gray-400 mb-4">All products are digitally delivered via email or secure download link upon successful payment.</p>
 
         <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">2. No Physical Shipping</h2>
-        <ul className="list-disc list-inside space-y-2 text-sm text-gray-400 ml-4 mb-4">
-          <li>KitVault does not ship, courier, or deliver any physical goods.</li>
-          <li>Our entire catalog consists of downloadable digital resources — including templates, guides, and digital kits.</li>
-          <li>Since these products are intangible, no shipping fees, delivery time, or logistics are involved.</li>
-        </ul>
+        <p className="text-sm text-gray-400 mb-4">KitVault does not ship physical goods. Our entire catalog consists of downloadable digital resources.</p>
 
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">3. Failed or Delayed Delivery</h2>
-        <p className="text-sm text-gray-400 mb-2">While digital access is usually instant, occasional delays may occur due to:</p>
-        <ul className="list-disc list-inside space-y-1 text-sm text-gray-400 ml-4 mb-4">
-          <li>Payment gateway processing time.</li>
-          <li>Internet connectivity or email filtering.</li>
-          <li>Technical issues on our server or user&apos;s end.</li>
-        </ul>
-        <p className="text-sm text-gray-400 mb-4">If you experience any delay or fail to receive your product, please contact us immediately with your order ID and registered email so we can manually verify and resend your access.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">4. Account & Download Access</h2>
-        <ul className="list-disc list-inside space-y-2 text-sm text-gray-400 ml-4 mb-4">
-          <li>Once you&apos;ve completed your purchase, access will be granted to the email ID used during payment.</li>
-          <li>Please ensure you provide a valid and active email address while placing your order.</li>
-          <li>You are responsible for maintaining the confidentiality of your account and downloaded files.</li>
-        </ul>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">5. Contact Us</h2>
-        <p className="text-sm text-gray-300 font-semibold mb-2">
-          For any questions, clarifications, or issues related to product access or delivery, you can reach our support team at:
-        </p>
-        <p className="text-sm text-gray-300 font-semibold">
-          📧 Email: docucore7@gmail.com
-        </p>
-        <p className="text-sm text-gray-400 mt-2">Our team typically responds within 24–48 business hours.</p>
-        <p className="text-sm text-gray-300 mt-6">Thank you for choosing KitVault. We&apos;re committed to ensuring that your digital experience is seamless, secure, and instantly accessible.</p>
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">3. Contact Us</h2>
+        <p className="text-sm text-gray-300 font-semibold">📧 Email: docucore7@gmail.com</p>
       </div>
     </section>
   );
@@ -185,47 +242,20 @@ function TermsOfServiceSection() {
         <p className="text-xs sm:text-sm text-gray-400 mb-8 sm:mb-10">Effective Date: 1st July 2025</p>
 
         <p className="text-sm sm:text-base text-gray-300 mb-6 sm:mb-8">
-          This website is operated by Blueskript Technologies under the brand name KitVault. Throughout the site, the terms &quot;we,&quot; &quot;us,&quot; and &quot;our&quot; refer to KitVault.
+          This website is operated by Blueskript Technologies under the brand name KitVault.
         </p>
 
         <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 1 – ONLINE STORE TERMS</h2>
-        <p className="text-sm text-gray-400 mb-4">By agreeing to these Terms, you represent that you are at least the age of majority in your country or have given consent for your minor dependents to use this site. You may not use our products for any illegal or unauthorized purpose.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 2 – GENERAL CONDITIONS</h2>
-        <p className="text-sm text-gray-400 mb-4">We reserve the right to refuse service to anyone at any time for any reason. You agree not to reproduce, duplicate, copy, sell, or resell any portion of the Service or products without express written permission from us.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 3 – ACCURACY AND TIMELINESS OF INFORMATION</h2>
-        <p className="text-sm text-gray-400 mb-4">We are not responsible if information on this site is inaccurate or outdated. The materials provided are for general informational purposes only.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 4 – MODIFICATIONS TO SERVICE AND PRICES</h2>
-        <p className="text-sm text-gray-400 mb-4">Prices for our digital products are subject to change without notice. We reserve the right to modify, discontinue, or limit access to our services at any time.</p>
+        <p className="text-sm text-gray-400 mb-4">By agreeing to these Terms, you represent that you are at least the age of majority in your country.</p>
 
         <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 5 – PRODUCTS OR SERVICES</h2>
-        <p className="text-sm text-gray-400 mb-4">All products available through KitVault are digital downloads. No physical items are shipped. All digital products are non-returnable and non-refundable once accessed or downloaded.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 10 – PERSONAL INFORMATION</h2>
-        <p className="text-sm text-gray-400 mb-4">Your submission of personal data through this site is governed by our Privacy Policy.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 12 – PROHIBITED USES</h2>
-        <p className="text-sm text-gray-400 mb-2">You are prohibited from using our site or its content for:</p>
-        <ul className="list-disc list-inside space-y-1 text-sm text-gray-400 ml-4 mb-4">
-          <li>Unlawful purposes</li>
-          <li>Infringement of intellectual property rights</li>
-          <li>Harassment, abuse, or discrimination</li>
-          <li>Uploading malware or viruses</li>
-          <li>Collecting personal information of others</li>
-          <li>Spamming, phishing, or scraping</li>
-        </ul>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 13 – DISCLAIMER OF WARRANTIES & LIMITATION OF LIABILITY</h2>
-        <p className="text-sm text-gray-400 mb-4">All services and digital products are provided &quot;as is&quot; and &quot;as available&quot;. In no event shall Blueskript Technologies be liable for any direct, indirect, incidental, or consequential damages arising from the use of our services.</p>
+        <p className="text-sm text-gray-400 mb-4">All products are digital downloads. No physical items are shipped. All digital products are non-returnable and non-refundable once accessed.</p>
 
         <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 18 – GOVERNING LAW</h2>
-        <p className="text-sm text-gray-400 mb-4">These Terms shall be governed by and construed in accordance with the laws of India. All disputes shall fall under the exclusive jurisdiction of courts located in Uttar Pradesh, India.</p>
+        <p className="text-sm text-gray-400 mb-4">These Terms shall be governed by the laws of India.</p>
 
         <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 20 – CONTACT INFORMATION</h2>
         <p className="text-sm text-gray-300 font-semibold">
-          Questions about these Terms of Service should be sent to:<br />
           📧 Email: docucore7@gmail.com<br />
           🏢 Company: Blueskript Technologies
         </p>
@@ -234,7 +264,13 @@ function TermsOfServiceSection() {
   );
 }
 
+// Main Landing Component
 function StartupVaultLanding() {
+  const searchParams = useSearchParams();
+  const orderId = searchParams.get('order');
+  const amount = searchParams.get('amount');
+  const eventId = searchParams.get('event_id');
+
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [showModal, setShowModal] = useState(false);
   const [showPaymentForm, setShowPaymentForm] = useState(false);
@@ -327,81 +363,84 @@ function StartupVaultLanding() {
     setCurrentIndex((prevIndex) =>
       prevIndex === 0 ? testimonials.length - 1 : prevIndex - 1
     );
-  }, []);
+  }, [testimonials.length]);
 
   const goToNext = useCallback(() => {
     setCurrentIndex((prevIndex) =>
       prevIndex === testimonials.length - 1 ? 0 : prevIndex + 1
     );
-  }, []);
+  }, [testimonials.length]);
 
   const currentTestimonial = testimonials[currentIndex];
 
+  // Show Thank You page if order params exist
+  if (orderId && amount && eventId) {
+    return <ThankYouPage orderId={orderId} amount={parseInt(amount)} eventId={eventId} />;
+  }
+
+  // Tracking scripts
   useEffect(() => {
-  // Add Google Tag Manager
-  const gtmScript = document.createElement('script');
-  gtmScript.innerHTML = `
-    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-W45CFVBP');
-  `;
-  document.head.appendChild(gtmScript);
+    // Google Tag Manager
+    const gtmScript = document.createElement('script');
+    gtmScript.innerHTML = `
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-W45CFVBP');
+    `;
+    document.head.appendChild(gtmScript);
 
-  // Add Google Tag Manager 
-  const gtmNoscript = document.createElement('noscript');
-  gtmNoscript.innerHTML = `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W45CFVBP" height="0" width="0" style="display:none;visibility:hidden"></iframe>`;
-  document.body.insertBefore(gtmNoscript, document.body.firstChild);
+    const gtmNoscript = document.createElement('noscript');
+    gtmNoscript.innerHTML = `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W45CFVBP" height="0" width="0" style="display:none;visibility:hidden"></iframe>`;
+    document.body.insertBefore(gtmNoscript, document.body.firstChild);
 
-  // Add Google Analytics
-  const gtagScript = document.createElement('script');
-  gtagScript.async = true;
-  gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-WDN393LX4N';
-  document.head.appendChild(gtagScript);
+    // Google Analytics
+    const gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-WDN393LX4N';
+    document.head.appendChild(gtagScript);
 
-  const gtagConfig = document.createElement('script');
-  gtagConfig.innerHTML = `
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-WDN393LX4N');
-  `;
-  document.head.appendChild(gtagConfig);
+    const gtagConfig = document.createElement('script');
+    gtagConfig.innerHTML = `
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WDN393LX4N');
+    `;
+    document.head.appendChild(gtagConfig);
 
-  // Add Meta Pixel
-  const fbPixelScript = document.createElement('script');
-  fbPixelScript.innerHTML = `
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window,document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1554324105921269'); 
-    fbq('track', 'PageView');
-    fbq('track', 'Purchase', {value: 0.00, currency: 'USD'});
-    fbq('track', 'AddPaymentInfo');
-  `;
-  document.head.appendChild(fbPixelScript);
+    // Meta Pixel
+    const fbPixelScript = document.createElement('script');
+    fbPixelScript.innerHTML = `
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window,document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1554324105921269'); 
+      fbq('track', 'PageView');
+    `;
+    document.head.appendChild(fbPixelScript);
 
-  const fbPixelNoscript = document.createElement('noscript');
-  fbPixelNoscript.innerHTML = `<img height="1" width="1" src="https://www.facebook.com/tr?id=1554324105921269&ev=PageView&noscript=1"/>`;
-  document.body.appendChild(fbPixelNoscript);
+    const fbPixelNoscript = document.createElement('noscript');
+    fbPixelNoscript.innerHTML = `<img height="1" width="1" src="https://www.facebook.com/tr?id=1554324105921269&ev=PageView&noscript=1"/>`;
+    document.body.appendChild(fbPixelNoscript);
 
-  return () => {
-    document.head.removeChild(gtmScript);
-    document.head.removeChild(gtagScript);
-    document.head.removeChild(gtagConfig);
-    document.head.removeChild(fbPixelScript);
-    document.body.removeChild(fbPixelNoscript);
-    document.body.removeChild(gtmNoscript);
-  };
-}, 
-[]);
+    return () => {
+      document.head.removeChild(gtmScript);
+      document.head.removeChild(gtagScript);
+      document.head.removeChild(gtagConfig);
+      document.head.removeChild(fbPixelScript);
+      document.body.removeChild(fbPixelNoscript);
+      document.body.removeChild(gtmNoscript);
+    };
+  }, []);
 
+  // Countdown timer
   useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft(prev => {
@@ -418,6 +457,7 @@ function StartupVaultLanding() {
     return () => clearInterval(timer);
   }, []);
 
+  // Auto-swipe testimonials
   useEffect(() => {
     const autoSwipe = setInterval(() => {
       goToNext();
@@ -430,6 +470,32 @@ function StartupVaultLanding() {
   };
 
   const handleDownloadClick = () => {
+    // Fire InitiateCheckout event
+    if (typeof window !== 'undefined' && window.fbq) {
+      window.fbq('track', 'InitiateCheckout', {
+        content_ids: ['startup_vault'],
+        content_type: 'product',
+        value: PRODUCT_PRICE / 100,
+        currency: 'INR'
+      });
+    }
+    
+    if (typeof window !== 'undefined' && window.dataLayer) {
+      window.dataLayer.push({
+        event: 'begin_checkout',
+        ecommerce: {
+          value: PRODUCT_PRICE / 100,
+          currency: 'INR',
+          items: [{
+            item_id: 'startup_vault',
+            item_name: 'Startup Template Vault',
+            price: PRODUCT_PRICE / 100,
+            quantity: 1
+          }]
+        }
+      });
+    }
+
     setShowPaymentForm(true);
   };
 
@@ -452,6 +518,8 @@ function StartupVaultLanding() {
         return;
       }
 
+      const uniqueEventId = generateEventId();
+
       const orderResponse = await fetch('/api/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -460,6 +528,7 @@ function StartupVaultLanding() {
           email: formData.email,
           phone: formData.phone,
           amount: PRODUCT_PRICE,
+          eventId: uniqueEventId,
         }),
       });
 
@@ -469,6 +538,19 @@ function StartupVaultLanding() {
         throw new Error(orderData.error || 'Failed to create order');
       }
 
+      // Fire AddPaymentInfo event
+      if (typeof window !== 'undefined' && window.fbq) {
+        window.fbq('track', 'AddPaymentInfo', {
+          content_ids: ['startup_vault'],
+          content_type: 'product',
+          value: PRODUCT_PRICE / 100,
+          currency: 'INR'
+        });
+      }
+
+      // Get current domain for Razorpay
+      const currentDomain = window.location.hostname;
+
       const options = {
         key: orderData.keyId,
         amount: orderData.amount,
@@ -476,6 +558,10 @@ function StartupVaultLanding() {
         name: 'KitVault',
         description: 'Startup Template Vault Access',
         order_id: orderData.orderId,
+        // Add callback URL to match your domain
+        callback_url: `${window.location.origin}/api/payment-callback`,
+        // Add redirect flag
+        redirect: false,
         prefill: {
           name: formData.name,
           email: formData.email,
@@ -493,15 +579,14 @@ function StartupVaultLanding() {
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
+                eventId: uniqueEventId,
               }),
             });
 
             const verifyData = await verifyResponse.json();
 
             if (verifyData.verified) {
-              alert('Payment Successful! Check your email for the access link.');
-              setShowPaymentForm(false);
-              setFormData({ name: '', email: '', phone: '' });
+              window.location.href = `/?order=${response.razorpay_order_id}&amount=${PRODUCT_PRICE}&event_id=${uniqueEventId}`;
             } else {
               alert('Payment verification failed. Please contact support.');
             }
@@ -528,6 +613,7 @@ function StartupVaultLanding() {
     }
   };
 
+  // Policy page views
   if (showShipping) {
     return (
       <div className="min-h-screen bg-black text-white">
@@ -604,8 +690,10 @@ function StartupVaultLanding() {
     );
   }
 
+  // Main landing page
   return (
     <div className="min-h-screen bg-black text-white">
+      {/* Top Offer Banner */}
       <div className="fixed top-0 w-full bg-gradient-to-r from-yellow-400 to-yellow-300 z-50 py-3 px-4">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2 sm:gap-4 text-black font-bold text-xs sm:text-sm">
@@ -627,6 +715,7 @@ function StartupVaultLanding() {
         </div>
       </div>
 
+      {/* Navigation */}
       <nav className="fixed top-16 sm:top-12 w-full bg-black/90 backdrop-blur-md z-40 border-b border-zinc-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 sm:h-20">
@@ -643,6 +732,7 @@ function StartupVaultLanding() {
         </div>
       </nav>
 
+      {/* Hero Section */}
       <section className="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 items-center">
@@ -676,14 +766,14 @@ function StartupVaultLanding() {
                   frameBorder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
-                >
-                </iframe>
+                />
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Who It's For Section */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-zinc-950">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-black text-center mb-10">Built for people who want to start, and move fast</h2>
@@ -712,11 +802,12 @@ function StartupVaultLanding() {
         </div>
       </section>
 
+      {/* Product Showcase Section */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="relative">
-              <Image src="/startupgrowthbundle.jpg" alt="Startup Growth Bundle" width={200} height={200} className="w-full max-w-md mx-auto h-auto rounded-3xl" sizes="(max-width: 768px) 100vw, 50vw" />
+              <Image src="/startupgrowthbundle.jpg" alt="Startup Growth Bundle" width={600} height={600} className="w-full max-w-md mx-auto h-auto rounded-3xl" sizes="(max-width: 768px) 100vw, 50vw" />
             </div>
             <div>
               <h2 className="text-4xl md:text-5xl font-black mb-6">The Ultimate Startup Toolkit</h2>
@@ -785,6 +876,7 @@ function StartupVaultLanding() {
         </div>
       </section>
 
+      {/* How It Works Section */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-zinc-950">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-black text-center mb-16">Simple 4-Step Flow</h2>
@@ -829,6 +921,7 @@ function StartupVaultLanding() {
         </div>
       </section>
 
+      {/* Testimonials Section */}
       <section className="relative py-20 px-4 sm:px-6 lg:px-8 bg-zinc-950 overflow-hidden">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
@@ -879,7 +972,7 @@ function StartupVaultLanding() {
                     onClick={() => setCurrentIndex(idx)}
                     className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full transition-colors ${idx === currentIndex ? 'bg-yellow-500' : 'bg-zinc-700 hover:bg-zinc-600'}`}
                     aria-label={`Go to testimonial ${idx + 1}`}
-                  ></button>
+                  />
                 ))}
               </div>
             </div>
@@ -894,18 +987,19 @@ function StartupVaultLanding() {
         </div>
       </section>
 
+      {/* FAQ Section */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-zinc-950">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-black text-center mb-12">Frequently Asked Questions</h2>
           <div className="space-y-4">
             {[
-              { q: "What exactly is the Startup Template Vault?", a: `It is an all-in-one library of 1,000+ editable templates covering every part of your business — finance, marketing, HR, sales, and operations. Everything is plug-and-play, designed to save you weeks of setup time.` },
-              { q: "Are the templates editable?", a: `Yes. Every file is 100% editable — you can customize names, branding, numbers, and workflows directly in Notion, Google Sheets, Docs, or Canva.` },
-              { q: "Do I need any special software to use it?", a: `No. All templates are compatible with free tools like Notion, Google Workspace, and Canva — so you can start right away without buying extra software.` },
-              { q: "Can I use these templates for my clients or agency projects?", a: `Absolutely. You can use them internally for your business or to deliver work for clients, as long as you do not resell or redistribute the templates as your own product.` },
-              { q: "Is this only for Indian founders?", a: `No. The vault is built for global founders — everything inside is business-ready anywhere, with India-specific formats just included as a bonus.` },
-              { q: "How do I get access after purchase?", a: `Once you complete your purchase, you will instantly receive an access link via email. No waiting — open, duplicate, and start using your templates within minutes.` },
-              { q: "Will I get updates or new templates later?", a: `Yes. We periodically add new templates and improvements — and everyone who has purchased gets free lifetime access to all future updates.` }
+              { q: "What exactly is the Startup Template Vault?", a: "It is an all-in-one library of 1,000+ editable templates covering every part of your business — finance, marketing, HR, sales, and operations. Everything is plug-and-play, designed to save you weeks of setup time." },
+              { q: "Are the templates editable?", a: "Yes. Every file is 100% editable — you can customize names, branding, numbers, and workflows directly in Notion, Google Sheets, Docs, or Canva." },
+              { q: "Do I need any special software to use it?", a: "No. All templates are compatible with free tools like Notion, Google Workspace, and Canva — so you can start right away without buying extra software." },
+              { q: "Can I use these templates for my clients or agency projects?", a: "Absolutely. You can use them internally for your business or to deliver work for clients, as long as you do not resell or redistribute the templates as your own product." },
+              { q: "Is this only for Indian founders?", a: "No. The vault is built for global founders — everything inside is business-ready anywhere, with India-specific formats just included as a bonus." },
+              { q: "How do I get access after purchase?", a: "Once you complete your purchase, you will instantly receive an access link via email. No waiting — open, duplicate, and start using your templates within minutes." },
+              { q: "Will I get updates or new templates later?", a: "Yes. We periodically add new templates and improvements — and everyone who has purchased gets free lifetime access to all future updates." }
             ].map((faq, index) => (
               <div key={index} className="bg-gradient-to-br from-zinc-900 to-black rounded-xl border border-zinc-800 overflow-hidden">
                 <button onClick={() => toggleFaq(index)} className="w-full p-6 text-left flex justify-between items-center hover:bg-zinc-800 transition">
@@ -919,6 +1013,7 @@ function StartupVaultLanding() {
         </div>
       </section>
 
+      {/* Footer */}
       <footer className="py-12 px-4 sm:px-6 lg:px-8 bg-black border-t border-zinc-800">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-8">
@@ -939,6 +1034,7 @@ function StartupVaultLanding() {
         </div>
       </footer>
 
+      {/* Payment Form Modal */}
       {showPaymentForm && (
         <div className="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-gradient-to-br from-zinc-900 to-black rounded-3xl max-w-md w-full border border-yellow-500">
@@ -1014,6 +1110,7 @@ function StartupVaultLanding() {
         </div>
       )}
 
+      {/* Product Details Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-gradient-to-br from-zinc-900 to-black rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-zinc-800">
@@ -1022,13 +1119,62 @@ function StartupVaultLanding() {
               <button onClick={() => setShowModal(false)} className="w-10 h-10 bg-zinc-800 hover:bg-zinc-700 rounded-full flex items-center justify-center transition"><X className="w-6 h-6" /></button>
             </div>
             <div className="p-8 space-y-8">
-              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Finance &amp; Accounts</h4><ul className="space-y-2 text-gray-400"><li>• GST-ready invoice, quote &amp; purchase order templates</li><li>• Profit &amp; loss, cash-flow, and runway tracker</li><li>• Expense policy and reimbursement forms</li></ul></div>
-              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Marketing &amp; Growth</h4><ul className="space-y-2 text-gray-400"><li>• 90-day content calendar and reel script frameworks</li><li>• Ad briefs, media plans, and campaign report templates</li><li>• Landing page copy blocks and offer sheet formats</li></ul></div>
-              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">HR &amp; People Ops</h4><ul className="space-y-2 text-gray-400"><li>• Offer letter, appointment letter, and NDA templates</li><li>• Leave policy, attendance tracker, and payroll sheet</li><li>• Performance review, KPI &amp; KRA tracking sheets</li></ul></div>
-              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Sales &amp; CRM</h4><ul className="space-y-2 text-gray-400"><li>• Discovery call script and client proposal deck</li><li>• Pipeline tracker and follow-up cadence sheets</li><li>• Pricing calculator and discount approval note</li></ul></div>
-              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Operations &amp; Project Management</h4><ul className="space-y-2 text-gray-400"><li>• SOP templates, task matrices, and RACI chart</li><li>• Sprint board, QA checklist, and handover doc</li><li>• Vendor onboarding &amp; assessment forms</li></ul></div>
-              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Legal &amp; Compliance (Lightweight)</h4><ul className="space-y-2 text-gray-400"><li>• NDA, NCA, and basic service agreement</li><li>• Privacy policy starter and website terms baseline</li><li>• Incident register and data request log</li></ul></div>
-              <div><h4 className="text-xl font-bold mb-4 text-yellow-500">Product &amp; Research</h4><ul className="space-y-2 text-gray-400"><li>• PRD, roadmap, and feature brief templates</li><li>• UX research plan and interview note sheets</li><li>• Bug log and release note tracker</li></ul></div>
+              <div>
+                <h4 className="text-xl font-bold mb-4 text-yellow-500">Finance &amp; Accounts</h4>
+                <ul className="space-y-2 text-gray-400">
+                  <li>• GST-ready invoice, quote &amp; purchase order templates</li>
+                  <li>• Profit &amp; loss, cash-flow, and runway tracker</li>
+                  <li>• Expense policy and reimbursement forms</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="text-xl font-bold mb-4 text-yellow-500">Marketing &amp; Growth</h4>
+                <ul className="space-y-2 text-gray-400">
+                  <li>• 90-day content calendar and reel script frameworks</li>
+                  <li>• Ad briefs, media plans, and campaign report templates</li>
+                  <li>• Landing page copy blocks and offer sheet formats</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="text-xl font-bold mb-4 text-yellow-500">HR &amp; People Ops</h4>
+                <ul className="space-y-2 text-gray-400">
+                  <li>• Offer letter, appointment letter, and NDA templates</li>
+                  <li>• Leave policy, attendance tracker, and payroll sheet</li>
+                  <li>• Performance review, KPI &amp; KRA tracking sheets</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="text-xl font-bold mb-4 text-yellow-500">Sales &amp; CRM</h4>
+                <ul className="space-y-2 text-gray-400">
+                  <li>• Discovery call script and client proposal deck</li>
+                  <li>• Pipeline tracker and follow-up cadence sheets</li>
+                  <li>• Pricing calculator and discount approval note</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="text-xl font-bold mb-4 text-yellow-500">Operations &amp; Project Management</h4>
+                <ul className="space-y-2 text-gray-400">
+                  <li>• SOP templates, task matrices, and RACI chart</li>
+                  <li>• Sprint board, QA checklist, and handover doc</li>
+                  <li>• Vendor onboarding &amp; assessment forms</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="text-xl font-bold mb-4 text-yellow-500">Legal &amp; Compliance (Lightweight)</h4>
+                <ul className="space-y-2 text-gray-400">
+                  <li>• NDA, NCA, and basic service agreement</li>
+                  <li>• Privacy policy starter and website terms baseline</li>
+                  <li>• Incident register and data request log</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="text-xl font-bold mb-4 text-yellow-500">Product &amp; Research</h4>
+                <ul className="space-y-2 text-gray-400">
+                  <li>• PRD, roadmap, and feature brief templates</li>
+                  <li>• UX research plan and interview note sheets</li>
+                  <li>• Bug log and release note tracker</li>
+                </ul>
+              </div>
 
               <div className="pt-6">
                 <button
@@ -1050,6 +1196,15 @@ function StartupVaultLanding() {
   );
 }
 
+// Main Page Component with Suspense
 export default function Page() {
-  return <StartupVaultLanding />;
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-black text-white flex items-center justify-center">
+        <div className="text-xl">Loading...</div>
+      </div>
+    }>
+      <StartupVaultLanding />
+    </Suspense>
+  );
 }
