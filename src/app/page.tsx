@@ -399,7 +399,7 @@ function StartupVaultLanding() {
         return;
       }
 
-      const razorpay = new (window as any).Razorpay(options);
+      const razorpay = new (window as Window).Razorpay(options);
       razorpay.open();
       setIsProcessing(false);
 
