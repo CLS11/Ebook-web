@@ -2,6 +2,14 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  
+  images: {
+    domains: [
+      'www.facebook.com', 
+    ],
+  },
+ 
+  
   async headers() {
     return [
       // Don't cache API routes

@@ -127,125 +127,6 @@ function ThankYouPage({ orderId, amount, eventId }: { orderId: string; amount: n
   );
 }
 
-// Policy Sections
-function TermsPrivacySection() {
-  return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-black" id="terms-privacy">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-3xl sm:text-4xl font-black text-yellow-500 mb-2">Privacy Policy & Copyright Policy</h1>
-        <p className="text-xs sm:text-sm text-gray-400 mb-8 sm:mb-10">Effective Date: 1st July 2025</p>
-
-        <p className="text-sm sm:text-base text-gray-300 mb-6 sm:mb-8">
-          Welcome to <strong>KitVault</strong>, offering ready-to-use business templates, resources, and educational materials for startups, entrepreneurs, and freelancers. Your privacy and trust are extremely important to us.
-        </p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">1. Information We Collect</h2>
-        <h3 className="text-lg font-semibold mb-2 text-yellow-500/80">A. Information You Provide</h3>
-        <p className="text-sm text-gray-400 mb-2">We collect personal information when you create an account, place orders, or contact support.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">2. How We Use Your Information</h2>
-        <ul className="list-disc list-inside space-y-1 text-sm text-gray-400 ml-4 mb-4">
-          <li>Process orders and deliver digital downloads</li>
-          <li>Send receipts and order confirmations</li>
-          <li>Provide customer support</li>
-          <li>Improve website performance</li>
-        </ul>
-        <p className="text-sm text-gray-400 font-semibold mb-4">We do not sell or rent your personal information to any third party.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">3. Payment and Data Security</h2>
-        <p className="text-sm text-gray-400 mb-4">All transactions are securely processed by Razorpay. We do not store your payment information.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">4. Copyright and Content Ownership</h2>
-        <p className="text-sm text-gray-400 mb-4">KitVault offers digital materials that are originally created or modified by our team. If you believe any content infringes your rights, contact us at <strong>docucore7@gmail.com</strong>.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">5. Contact Us</h2>
-        <p className="text-sm text-gray-300 font-semibold">
-          KitVault<br />
-          Operated by Blueskript Technologies<br />
-          📧 docucore7@gmail.com
-        </p>
-      </div>
-    </section>
-  );
-}
-
-function RefundPolicySection() {
-  return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-black" id="refund-policy">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-3xl sm:text-4xl font-black text-yellow-500 mb-2">Refund Policy</h1>
-        <p className="text-xs sm:text-sm text-gray-400 mb-8 sm:mb-10">Effective Date: 1st July 2025</p>
-
-        <p className="text-sm sm:text-base text-gray-300 mb-6 sm:mb-8">
-          Thank you for choosing KitVault, powered by Blueskript Technologies. We appreciate your trust in our digital products and are committed to ensuring a smooth and transparent purchase experience.
-        </p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">1. Digital Product Policy</h2>
-        <p className="text-sm text-gray-400 mb-4">All KitVault products are non-tangible and instantly accessible upon purchase. Once delivered, accessed, or downloaded, all sales are final and non-refundable.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">2. No Returns or Exchanges</h2>
-        <p className="text-sm text-gray-400 mb-4">We do not accept returns, cancellations, or exchanges once payment is confirmed.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">3. Eligible Refunds (Exceptional Cases Only)</h2>
-        <p className="text-sm text-gray-400 mb-2">Refunds may be considered only for duplicate purchases or verified technical issues on our end.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">4. Contact Us</h2>
-        <p className="text-sm text-gray-400 mb-4">📧 Support Email: <strong>docucore7@gmail.com</strong></p>
-      </div>
-    </section>
-  );
-}
-
-function ShippingDeliverySection() {
-  return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-black" id="shipping-delivery">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-3xl sm:text-4xl font-black text-yellow-500 mb-2">Shipping & Delivery Policy</h1>
-        <p className="text-xs sm:text-sm text-gray-400 mb-8 sm:mb-10">Effective Date: 1st July 2025</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">1. Digital Product Delivery</h2>
-        <p className="text-sm text-gray-400 mb-4">All products are digitally delivered via email or secure download link upon successful payment.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">2. No Physical Shipping</h2>
-        <p className="text-sm text-gray-400 mb-4">KitVault does not ship physical goods. Our entire catalog consists of downloadable digital resources.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">3. Contact Us</h2>
-        <p className="text-sm text-gray-300 font-semibold">📧 Email: docucore7@gmail.com</p>
-      </div>
-    </section>
-  );
-}
-
-function TermsOfServiceSection() {
-  return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-black" id="terms-of-service">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-3xl sm:text-4xl font-black text-yellow-500 mb-2">Terms of Service</h1>
-        <p className="text-xs sm:text-sm text-gray-400 mb-8 sm:mb-10">Effective Date: 1st July 2025</p>
-
-        <p className="text-sm sm:text-base text-gray-300 mb-6 sm:mb-8">
-          This website is operated by Blueskript Technologies under the brand name KitVault.
-        </p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 1 – ONLINE STORE TERMS</h2>
-        <p className="text-sm text-gray-400 mb-4">By agreeing to these Terms, you represent that you are at least the age of majority in your country.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 5 – PRODUCTS OR SERVICES</h2>
-        <p className="text-sm text-gray-400 mb-4">All products are digital downloads. No physical items are shipped. All digital products are non-returnable and non-refundable once accessed.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 18 – GOVERNING LAW</h2>
-        <p className="text-sm text-gray-400 mb-4">These Terms shall be governed by the laws of India.</p>
-
-        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-yellow-500">SECTION 20 – CONTACT INFORMATION</h2>
-        <p className="text-sm text-gray-300 font-semibold">
-          📧 Email: docucore7@gmail.com<br />
-          🏢 Company: Blueskript Technologies
-        </p>
-      </div>
-    </section>
-  );
-}
-
 // Main Landing Component
 function StartupVaultLanding() {
   const searchParams = useSearchParams();
@@ -256,10 +137,6 @@ function StartupVaultLanding() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [showModal, setShowModal] = useState(false);
   const [showPaymentForm, setShowPaymentForm] = useState(false);
-  const [showTerms, setShowTerms] = useState(false);
-  const [showRefund, setShowRefund] = useState(false);
-  const [showShipping, setShowShipping] = useState(false);
-  const [showTOS, setShowTOS] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isProcessing, setIsProcessing] = useState(false);
   const [formData, setFormData] = useState({
@@ -525,83 +402,6 @@ function StartupVaultLanding() {
       setIsProcessing(false);
     }
   };
-
-  // Policy page views
-  if (showShipping) {
-    return (
-      <div className="min-h-screen bg-black text-white">
-        <nav className="fixed top-0 w-full bg-black/90 backdrop-blur-md z-40 border-b border-zinc-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between items-center h-16">
-              <button onClick={() => setShowShipping(false)} className="flex items-center gap-2 text-yellow-500 hover:text-yellow-400">
-                <span>← Back to Home</span>
-              </button>
-            </div>
-          </div>
-        </nav>
-        <div className="pt-16">
-          <ShippingDeliverySection />
-        </div>
-      </div>
-    );
-  }
-
-  if (showTOS) {
-    return (
-      <div className="min-h-screen bg-black text-white">
-        <nav className="fixed top-0 w-full bg-black/90 backdrop-blur-md z-40 border-b border-zinc-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between items-center h-16">
-              <button onClick={() => setShowTOS(false)} className="flex items-center gap-2 text-yellow-500 hover:text-yellow-400">
-                <span>← Back to Home</span>
-              </button>
-            </div>
-          </div>
-        </nav>
-        <div className="pt-16">
-          <TermsOfServiceSection />
-        </div>
-      </div>
-    );
-  }
-
-  if (showTerms) {
-    return (
-      <div className="min-h-screen bg-black text-white">
-        <nav className="fixed top-0 w-full bg-black/90 backdrop-blur-md z-40 border-b border-zinc-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between items-center h-16">
-              <button onClick={() => setShowTerms(false)} className="flex items-center gap-2 text-yellow-500 hover:text-yellow-400">
-                <span>← Back to Home</span>
-              </button>
-            </div>
-          </div>
-        </nav>
-        <div className="pt-16">
-          <TermsPrivacySection />
-        </div>
-      </div>
-    );
-  }
-
-  if (showRefund) {
-    return (
-      <div className="min-h-screen bg-black text-white">
-        <nav className="fixed top-0 w-full bg-black/90 backdrop-blur-md z-40 border-b border-zinc-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between items-center h-16">
-              <button onClick={() => setShowRefund(false)} className="flex items-center gap-2 text-yellow-500 hover:text-yellow-400">
-                <span>← Back to Home</span>
-              </button>
-            </div>
-          </div>
-        </nav>
-        <div className="pt-16">
-          <RefundPolicySection />
-        </div>
-      </div>
-    );
-  }
 
   // Main landing page
   return (
@@ -934,10 +734,10 @@ function StartupVaultLanding() {
               <Image src="/logo.png" alt="KitVault Logo" width={112} height={112} className="w-28 h-28 object-contain" />
             </div>
             <div className="flex flex-wrap gap-4 sm:gap-6 text-sm text-gray-400 justify-center">
-              <button onClick={() => setShowTerms(true)} className="hover:text-white transition">Privacy Policy</button>
-              <button onClick={() => setShowRefund(true)} className="hover:text-white transition">Refund Policy</button>
-              <button onClick={() => setShowShipping(true)} className="hover:text-white transition">Shipping & Delivery</button>
-              <button onClick={() => setShowTOS(true)} className="hover:text-white transition">Terms of Service</button>
+              <Link href="/policies/privacy-policy" className="hover:text-white transition">Privacy Policy</Link>
+              <Link href="/policies/refund-policy" className="hover:text-white transition">Refund Policy</Link>
+              <Link href="/policies/shipping-policy" className="hover:text-white transition">Shipping & Delivery</Link>
+              <Link href="/policies/terms-of-service" className="hover:text-white transition">Terms of Service</Link>
             </div>
           </div>
           <div className="text-center text-sm text-gray-500">
