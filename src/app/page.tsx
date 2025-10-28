@@ -392,7 +392,14 @@ function StartupVaultLanding() {
         },
       };
 
-      const razorpay = new window.Razorpay(options);
+      // Ensure window.Razorpay is available
+      if (typeof window.Razorpay === 'undefined') {
+        alert('Payment gateway failed to initialize. Please try again.');
+        setIsProcessing(false);
+        return;
+      }
+
+      const razorpay = new (window as any).Razorpay(options);
       razorpay.open();
       setIsProcessing(false);
 
@@ -520,6 +527,7 @@ function StartupVaultLanding() {
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="relative">
+              {/* Note: Ensure the image path is correct, assuming it's in the /public folder */}
               <Image src="/startupgrowthbundle.jpg" alt="Startup Growth Bundle" width={600} height={600} className="w-full max-w-md mx-auto h-auto rounded-3xl" sizes="(max-width: 768px) 100vw, 50vw" />
             </div>
             <div>
@@ -738,6 +746,7 @@ function StartupVaultLanding() {
               <Link href="/policies/refund-policy" className="hover:text-white transition">Refund Policy</Link>
               <Link href="/policies/shipping-policy" className="hover:text-white transition">Shipping & Delivery</Link>
               <Link href="/policies/terms-of-services" className="hover:text-white transition">Terms of Service</Link>
+              <Link href="/contact" className="hover:text-white transition">Contact Us</Link>
             </div>
           </div>
           <div className="text-center text-sm text-gray-500">
@@ -912,6 +921,7 @@ function StartupVaultLanding() {
 // Main Page Component with Suspense
 export default function Page() {
   return (
+    // Wrap the component that uses hooks like useSearchParams with Suspense
     <Suspense fallback={
       <div className="min-h-screen bg-black text-white flex items-center justify-center">
         <div className="text-xl">Loading...</div>
