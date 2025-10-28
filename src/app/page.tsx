@@ -737,7 +737,7 @@ function StartupVaultLanding() {
               <Link href="/policies/privacy-policy" className="hover:text-white transition">Privacy Policy</Link>
               <Link href="/policies/refund-policy" className="hover:text-white transition">Refund Policy</Link>
               <Link href="/policies/shipping-policy" className="hover:text-white transition">Shipping & Delivery</Link>
-              <Link href="/policies/terms-of-service" className="hover:text-white transition">Terms of Service</Link>
+              <Link href="/policies/terms-of-services" className="hover:text-white transition">Terms of Service</Link>
             </div>
           </div>
           <div className="text-center text-sm text-gray-500">
